@@ -4,6 +4,20 @@ import { Timeline } from "@/components/timeline";
 // Most recent first.
 const roles = [
   {
+    years: "Dec 2026 — present",
+    org: "Seneca Works, Seneca Polytechnic",
+    place: "Toronto, Canada",
+    role: "HELIX Peer",
+    summary:
+      "A HELIX Peer role at Seneca Works, delivering student-centred drop-in services for students and alumni.",
+    points: [
+      "Support events, workshops, and student engagement activities.",
+      "Assist with administrative and operational tasks.",
+      "Promote HELIX opportunities and encourage student participation.",
+    ],
+    stack: [],
+  },
+  {
     years: "Oct 2026 — present",
     org: "Aspen Training Centre",
     place: "Remote",
@@ -98,14 +112,14 @@ export function Experience() {
           text="The journey so far."
         />
         <p data-reveal className="mt-5 max-w-[36rem] text-lg leading-relaxed text-neutral-400">
-          Six roles, most recent first.
+          Seven roles, most recent first.
         </p>
 
         <Timeline className="mt-16">
         <ol className="border-t border-white/[0.06]">
           {roles.map((r) => (
             <li
-              key={r.org}
+              key={`${r.org}-${r.role}`}
               data-reveal
               className="grid gap-5 border-b border-white/[0.06] py-12 md:grid-cols-[200px_1fr] md:gap-12"
             >
