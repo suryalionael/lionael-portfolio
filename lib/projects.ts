@@ -54,7 +54,7 @@ export const projects: Project[] = [
     live: true,
     featured: true,
     summary:
-      "A transparent, evidence-backed index ranking Indonesia's 38 provinces for child-nutrition intervention — built on real government data only, validated before published.",
+      "Indonesia has 38 provinces, one budget and a hard question: who goes first? A ranking policymakers can defend, because every number traces to a government source and was tested before it was published.",
     tags: ["Python", "GeoPandas", "PySAL", "Streamlit", "pytest"],
     links: {
       github: "https://github.com/suryalionael/nutrition-analytics-indonesia",
@@ -111,42 +111,28 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Indonesia funds child-nutrition interventions — like the national Makan Bergizi Gratis school-feeding program — across 38 provinces with very different needs and a limited budget. Which provinces come first, and on what basis?",
-          "A ranking a policymaker can't audit is a ranking they can't defend. That constraint shaped the whole system: every dataset traceable, every methodological choice tested against an alternative, every limitation documented in plain language.",
+          "Indonesia funds child-nutrition programs, including the national school-feeding program Makan Bergizi Gratis, across 38 provinces with very different needs and a limited budget. Deciding which provinces come first is a judgment call, and a ranking nobody can audit is one nobody can defend in front of a minister or a skeptical analyst.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A Nutrition Priority Index built exclusively from real government data, combining socioeconomic vulnerability with education access. The ranking was validated before it was published: against real outcomes (Spearman r = 0.74), against weighting perturbation (rank order stable at r > 0.99 across ±20%), and against an alternative methodology.",
+          "I wanted the ranking to survive that scrutiny, so the rules were fixed from the start: real government data only, every methodological choice tested against an alternative, every limitation written in plain language.",
+          "That is also why the simpler method won. A single expenditure indicator predicted outcomes slightly better than a PCA composite (r = 0.74 vs 0.72) and can be explained in one sentence, so it was promoted and PCA stayed as a documented benchmark.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "The defining decision: the sophisticated method lost. A PCA composite of three collinear indicators had the textbook rationale, but a single expenditure-per-capita signal predicted outcomes slightly better (r = 0.74 vs 0.72), needs no fitted parameters, and explains itself in one sentence. It won a scored decision matrix 23–13 and was promoted; PCA is retained as a documented sensitivity benchmark, not deleted.",
-          "Stunting prevalence is reported as outcome context but never used as a weighted input — that would validate the index against the thing it was built from.",
+          "A decision-support dashboard where the ranking, the map and the full methodology sit side by side. It surfaces a 2.5× gap in mean priority between Eastern and Western Indonesia and a contiguous high-need cluster across Papua: findings a funding allocation can act on.",
         ],
       },
       {
-        heading: "Challenges & trade-offs",
+        heading: "Worth knowing",
         body: [
-          "No scriptable source exists for stunting data; six alternatives were investigated before settling on a documented manual export. The standard boundary dataset was missing four current provinces, and the commonly-suggested workaround — duplicating parent polygons — was rejected after testing showed it would distort the spatial statistics specifically. A distinct-geometry source was found and substituted.",
-          "Honesty over headline numbers: the outcome correlation is 0.74 across all 38 provinces, but 0.67 with partial-coverage provinces excluded — both are reported. Hosting on Streamlit's free tier trades a ~30-second cold start for zero cost.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A live, public decision-support dashboard backed by 67 passing tests. The analysis surfaced a 2.5× disparity in mean priority between Eastern and Western Indonesia (ANOVA p = 2.8×10⁻⁸) and a contiguous high-need cluster across Papua — findings a funding allocation could act on.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Evidence beats elegance: the more sophisticated method isn't the better method until it wins on data. And documentation isn't overhead — it's what makes an analysis auditable, which is what makes it usable.",
+          "The outcome correlation is 0.74 across all 38 provinces and 0.67 with partial-coverage provinces excluded; both are reported. Stunting is shown as context and never used as an input, so the index is not validated against the thing it was built from.",
         ],
       },
     ],
@@ -193,7 +179,7 @@ export const projects: Project[] = [
     // Source and screens are private while clients use it.
     thumb: "architecture",
     summary:
-      "A multi-tenant PPh 21 payroll tax calculator serving 64 companies from one shared instance — Indonesian income-tax rules, bulk payroll imports, and PDF payslips in one system.",
+      "Withholding income tax correctly every month, for many companies, while the rules keep changing. Sakti 21 does it for 64 companies from one system, and can explain any past payslip.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "NextAuth", "Playwright"],
     links: {
       github:
@@ -250,27 +236,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Indonesian payroll providers calculate monthly PPh 21 withholding for many client companies under regulations that keep changing. Doing it in spreadsheets is slow, error-prone, and impossible to audit once the rates change.",
+          "Payroll providers calculate monthly PPh 21 withholding for many client companies under regulations that keep changing. In spreadsheets that is slow and error-prone, and once a rate changes nobody can say how an earlier payslip was worked out. Mistakes land on employees and on the companies that employ them.",
         ],
       },
       {
-        heading: "What I built",
+        heading: "Why I built it",
         body: [
-          "A multi-tenant web application covering the whole monthly cycle: employee master data, payroll inputs by CSV or by hand, automatic PPh 21 calculation, reports, and payslips. It started as a Glide app and was rebuilt for production with proper authentication, row-level multi-tenancy, and server-side PDF generation.",
+          "It started as a Glide app. The rebuild was about earning trust with other people's payroll: real authentication, isolation between companies at the row level, and tax rules stored with effective dates so a March payslip can still be explained in December.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Tax rules live in versioned, effective-dated reference tables, and every stored calculation records which version it used — so a payslip from March can be explained in December. Tenancy is isolated at the row level, not by filtering in the interface. CSV imports are validated end to end before they touch the database.",
+          "64 companies run their monthly payroll from one shared instance. Staff import payroll in bulk, get the right withholding under either tax method, and hand out payslips as PDFs. When a rate changes it is a new dated row, not a rewrite, and every stored calculation records the version it used.",
         ],
       },
       {
-        heading: "Results",
+        heading: "Worth knowing",
         body: [
-          "In production, serving 64 companies from one shared instance. The source repository is private while clients use it; the architecture and tax-engine design are documented publicly.",
+          "The source repository is private while clients use it. The architecture and tax-engine design are documented publicly.",
         ],
       },
     ],
@@ -285,7 +271,7 @@ export const projects: Project[] = [
     live: false,
     featured: true,
     summary:
-      "A real-time lakehouse for e-commerce clickstream — Kafka to Spark to Delta Lake to a live dashboard. Seven services, one command, exactly-once semantics.",
+      "Batch reports answer yesterday's questions. This pipeline shows what shoppers do on a store within a minute, and keeps counting correctly when things crash or restart.",
     tags: ["Kafka", "Spark", "Delta Lake", "DuckDB", "Docker"],
     links: {
       github: "https://github.com/suryalionael/streaming-clickstream-pipeline",
@@ -348,39 +334,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Batch pipelines answer yesterday's questions. E-commerce platforms emit a continuous stream of behavioral events, and understanding conversion funnels or product performance in real time means ingesting, processing, and serving those events with minimal latency — without losing any when things restart.",
+          "An online store learns whether a campaign or a checkout change works while it is still running, or a day too late. Getting a click onto a dashboard in under a minute is the easy part. The hard part is not losing or double-counting events when something restarts.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "An event-driven pipeline that moves a click from the browser to an analytics dashboard in under a minute: Kafka for durable ingestion, Spark Structured Streaming for processing, a Delta Lake medallion architecture on S3-compatible storage, DuckDB for serving, and Streamlit for the live view. The whole stack starts with one command.",
+          "Streaming is where data engineering gets honest, because the interesting problems are failures: late events, duplicates, bad messages, restarts. I built this to show those cases are handled by design, with idempotent writes, checkpoints and a dead-letter queue for invalid events.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Delta Lake over raw Parquet: ACID transactions and schema evolution are worth the metadata overhead. DuckDB over a warehouse: zero-config and fast, accepting no multi-user concurrency — right-sized for the workload. One foreachBatch query for all three layers: simpler checkpoint management, at the cost of a shared processing cadence. MinIO over cloud S3: fully reproducible local development, one config change away from AWS.",
+          "Sub-minute latency from raw event to dashboard, with invalid events quarantined for review instead of crashing the stream. Anyone can clone the repo and run the whole seven-service stack with one command, so the claims can be checked rather than trusted.",
         ],
       },
       {
-        heading: "Challenges & trade-offs",
+        heading: "Worth knowing",
         body: [
-          "The hard part of streaming is failure, not throughput. The pipeline achieves effectively-exactly-once semantics through idempotent Delta writes plus Kafka offset tracking, recovers from restarts via checkpointing and consumer-group rebalancing, and handles out-of-order events with watermarking — while a 7-day range filter drops stale replays.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "Sub-minute latency from raw event to dashboard, with invalid events quarantined instead of crashing the stream. A fresh clone runs the entire seven-service stack — with health checks — from a single command, and CI verifies lint, types, tests, and the Docker build on every push.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Streaming guarantees are earned in failure modes, not happy paths. Designing for the restart — checkpoints, idempotence, dead letters — is what separates a demo from a pipeline.",
+          "The events are synthetic (about 50 a second, including deliberately invalid ones), so this demonstrates the engineering, not a real store's traffic.",
         ],
       },
     ],
@@ -406,7 +380,7 @@ export const projects: Project[] = [
     live: true,
     featured: true,
     summary:
-      "The project operating system the QuickRN team actually runs on — tasks, kanban, documentation, and collaboration in one place. Built solo, in daily use at a nursing-education company.",
+      "A small team's work lived in spreadsheets, chat and memory. Aspen OS gives QuickRN one place for it all, simple enough that non-technical colleagues made it their daily tool.",
     tags: ["Next.js", "TypeScript", "Supabase", "Playwright", "Vercel"],
     links: {
       github: "https://github.com/suryalionael/aspen-os",
@@ -456,39 +430,22 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "QuickRN is a nursing-education company, and its project coordination lived across spreadsheets, chats, and memory — the default state of most small teams. The team needed one place for tasks, boards, and documentation, simple enough that non-technical members would actually use it.",
+          "QuickRN is a nursing-education company, and its project coordination was split across spreadsheets, chats and individual memory. That is normal for a small team, but it means the answer to \"where does this stand?\" depends on who you ask.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "Aspen OS: an internal project operating system built on Next.js and Supabase, covering task management, kanban workflows, project tracking, documentation, and collaboration — designed with the people who use it daily.",
+          "The team needed one place for tasks, boards and documentation, and the bar I set was the simplest tool the team would enjoy using. That cut more features than it added. I worked from requirements with non-technical colleagues and kept maintaining it after launch, because adoption is the real test.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Server Components by default with client code only where interaction demands it — the same discipline as this portfolio. A relational Postgres schema with versioned migrations instead of a schemaless store, because project data has real relationships and real integrity constraints. And 'simplest tool that the team enjoys' as the explicit product bar, which cut more features than it added.",
-        ],
-      },
-      {
-        heading: "Measuring before optimizing",
-        body: [
-          "When the app felt slow, I profiled production with Playwright tracing, V8 code coverage, the bundle analyzer, and the React profiler — and then audited an earlier performance write-up against those measurements. Several claims did not survive: a duplicate react-dom said to cost 1,200 ms measured about 83 ms of parse time, and a suggestion to swap server-verified auth for a cheaper session check was reversed, because the security boundary is worth its ~130 ms. JavaScript parse and execute, not React re-renders, was the real bottleneck.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "The platform is the team's daily hub at QuickRN — the strongest kind of result a portfolio project can have: real users who chose to keep using it. Built end-to-end solo, from requirements gathering with non-technical stakeholders to deployment and maintenance.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Products for real teams are shaped by adoption, not features: every design decision had to survive contact with people who don't care how it's built. Maintenance — the part after shipping — is where most of the engineering lessons lived.",
+          "It is the team's daily hub, which is the result that matters most: people with other jobs to do chose it over their old habits.",
+          "It also shaped how I work on performance. When the app felt slow, profiling showed that JavaScript parse and execute time, not React re-renders, was the bottleneck, and several claims in an earlier performance write-up did not survive measurement. I would rather fix the measured problem than the plausible one.",
         ],
       },
     ],
@@ -512,7 +469,7 @@ export const projects: Project[] = [
     live: true,
     featured: true,
     summary:
-      "A daily decision-support agent for Indonesian equities: rules filter, an XGBoost model ranks, and an LLM explains. It now runs itself — scheduled scans, signal tracking against the index, and a gated challenger-model workflow.",
+      "No one can read hundreds of IDX tickers a day, and an opaque model is no substitute. This scanner ranks candidates, explains each one in words, and tracks how its own signals performed.",
     tags: ["Python", "XGBoost", "Claude API", "GitHub Actions", "Streamlit"],
     links: {
       github: "https://github.com/suryalionael/idx-stock-scanner-agent",
@@ -568,40 +525,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Screening hundreds of IDX tickers daily by hand doesn't scale, but neither does trusting a single opaque model with a ranked list. The design problem is trust: every recommendation needs to be filterable, rankable, and explainable.",
+          "Screening hundreds of Indonesian stocks by hand does not scale, but handing the decision to a black box is not safer. What makes a recommendation usable is that you can see why it was made and check afterwards whether it was any good.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A three-layer pipeline where each layer does what it's structurally best at: deterministic rules provide guardrails, gradient-boosted ranking provides prioritization, and an LLM provides per-ticker narrative explanation. No layer is asked to do another's job.",
+          "I split the job by what each layer does best: rules reject unsuitable stocks with a reason you can state, a model ranks what is left, and an LLM only explains. Keeping them separate keeps each failure diagnosable. Rules fail loudly, models fail statistically, LLMs fail plausibly.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Rules run before ML deliberately — guardrails should be auditable, and a rejected stock should have a stateable reason. The LLM sits last and only explains; it never picks. And the whole system is framed as decision support with that caveat written into the README, because overstating a financial tool's promise is the fastest way to make it harmful.",
+          "Every trading day it produces a ranked, explained shortlist without being run by hand, and each evening it records how earlier signals actually performed against the IHSG index. The model's ranking power is modest, which is exactly why that tracking and the rules around it matter.",
         ],
       },
       {
-        heading: "What changed since launch",
+        heading: "Worth knowing",
         body: [
-          "The scanner moved from a script I ran to a system that runs on a schedule. GitHub Actions now run the pre-market scan, a post-close movers job, and an evening job that records how each signal actually performed, benchmarked against the IHSG index in the dashboard.",
-          "Model updates follow a challenger workflow: a new model is trained from the signal database, compared against explicit promotion criteria, and only promoted — with a rollback path — when it passes. Drift monitoring raises alerts rather than retraining silently. An audit pass removed a silent mock-data fallback in the broker-data integration so missing data now fails visibly.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A daily scanner producing ranked, explained candidates from IDX market data, refreshed automatically every trading day — the most heavily iterated project in the portfolio. The model's ranking power is modest, which is exactly why the rules and the performance tracking around it matter.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Hybrid systems beat monoliths when each layer's failure mode is different: rules fail loudly, models fail statistically, LLMs fail plausibly. Keeping them separate keeps each failure diagnosable.",
+          "This is decision support, not a profit guarantee, and the README says so. New models are promoted only through an explicit gate, and an audit removed a silent mock-data fallback so missing data now fails visibly.",
         ],
       },
     ],
@@ -626,7 +570,7 @@ export const projects: Project[] = [
     live: true,
     featured: true,
     summary:
-      "A real-time fraud-scoring API that answers one question for an analyst — which transactions to investigate, and why — with leakage-safe features, SHAP explanations, and a hybrid ML-plus-rules risk engine.",
+      "A fraud team can investigate only so much. FraudLens ranks what to look at and why, and is built so every score can be defended: it never uses information the system couldn't have had.",
     tags: ["FastAPI", "PostgreSQL", "scikit-learn", "SHAP", "dbt", "Terraform"],
     links: {
       github: "https://github.com/suryalionael/fraudlens",
@@ -690,41 +634,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "A fraud team has limited investigation capacity. A model that outputs a probability is not enough: an analyst needs a ranked queue, a reason for every flag, and confidence that the score was not computed with information the system could not have had at the time.",
+          "A fraud team has limited investigation capacity. A probability is not enough: an analyst needs a ranked queue, a reason for every flag, and confidence that the score was not computed with information the system could not have had at the time.",
         ],
       },
       {
-        heading: "What I built",
+        heading: "Why I built it",
         body: [
-          "A synchronous scoring service: FastAPI validates an incoming transaction, the server rebuilds behavioral features from PostgreSQL history, a trained model scores it, SHAP explains it, and a risk engine turns the probability and a set of deterministic rules into a score and recommended action. Results are persisted and surface in an investigation queue.",
-          "Around the service sit an ingestion pipeline with schema validation and checksums, a dbt analytics layer, a Streamlit dashboard backed entirely by PostgreSQL, Docker images, Terraform definitions for an AWS deployment, and CI workflows.",
+          "In fraud work the leakage controls are the product. So features are built on the server and never accepted from the client, history is read with a strict cutoff before the transaction, and a score is stored before the response goes out, so the API never reports a result it failed to save.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Features are generated server-side rather than accepted from the client, which prevents training/inference mismatch and blocks fabricated inputs. The temporal cutoff is strict (< T), and the dataset's precomputed fields that carried leakage are rejected at validation. Scoring is idempotent through a PostgreSQL upsert, and persistence happens before the response so the API never reports a result it failed to store.",
+          "An investigation queue where every transaction has a risk level, a recommended action and the factors behind it. Being honest about the data matters as much: on the synthetic labels, logistic regression, LightGBM and random forest all reach PR-AUC of about 0.044 against 0.036 for random order, which is what the one-line rule \"not the sender's first transaction\" scores. The live dashboard shows each check and runs the risk engine in the browser.",
         ],
       },
       {
-        heading: "Results",
+        heading: "Worth knowing",
         body: [
-          "On a time-based hold-out (train on 1.2M transactions, test on the next 300K), logistic regression, LightGBM, and random forest all reach PR-AUC ≈ 0.044 against 0.036 for random order — exactly what a one-line rule, \"not the sender's first transaction\", scores. None of the 896,513 first transactions is labelled fraud; every other transaction carries the same ~4.4% rate whatever its merchant, city, channel, hour, or amount.",
-          "So the honest result is that the synthetic labels hold one pattern and nothing else for a model to learn. The live dashboard shows each check and runs the repo's risk engine in the browser.",
-        ],
-      },
-      {
-        heading: "Limitations",
-        body: [
-          "The 5M-row dataset is synthetic (generated to mimic Nigerian banking patterns), so model scores say more about the pipeline than about real-world fraud. Latency has not been stress-tested at scale, drift monitoring and retraining are not implemented, and the API has no authentication. These are documented in the repository rather than hidden.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "In fraud work, the leakage controls are the product. Most of the effort went into making sure a score could be defended — what data it used, when that data existed, and why the system acted on it.",
+          "The 5M-row dataset is synthetic, so scores say more about the pipeline than about real fraud. Latency has not been stress-tested at scale, drift monitoring is not implemented and the API has no authentication. These are documented in the repository.",
         ],
       },
     ],
@@ -747,7 +677,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "Does GDP per capita actually predict national happiness once health, employment, connectivity, urbanization, and inflation are controlled for? A reproducible R regression pipeline that tests the association, its nonlinearity, and its stability.",
+      "Does money still buy happiness once health, jobs and connectivity are controlled for? An independent answer with every limit stated, after finding that the usual data makes the question circular.",
     tags: ["R", "tidyverse", "regression", "ggplot2", "testthat", "renv"],
     links: {
       github:
@@ -804,38 +734,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Most public treatments of the happiness–income question reuse the World Happiness Report's own \"Explained by: GDP\" columns as if they were independent predictors. A Phase 0 feasibility check showed those columns are the report's regression output and sum to the Life Ladder score by construction, which would make the analysis close to circular.",
-          "The real question is narrower: after sourcing predictors independently, does GDP per capita remain associated with life satisfaction once health, employment, connectivity, urbanization, and inflation are in the model?",
+          "Whether income still matters once health, work and connectivity are accounted for is usually argued with charts. Many public treatments reuse the World Happiness Report's own \"Explained by: GDP\" columns as if they were independent predictors. They are the report's regression output and sum to the score by construction, so the analysis is close to circular.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A reproducible R pipeline that pulls official data from the World Happiness Report and the World Bank API, documents the country-code join, and fits a progressive series of OLS models. It then runs a full diagnostic suite, tests nonlinearity and one interaction, and reports five pre-specified robustness checks plus a pooled-panel re-estimation.",
-          "Every coefficient is reported with a 95% CI and described as an association. The pipeline produces 19 ggplot2 figures and 19 tests from the same scripts.",
+          "A feasibility check before any modelling caught the circularity, so I rebuilt the question around predictors pulled independently from the World Bank API. Data feasibility came before code, and the primary year was chosen for coverage, not recency, with the reason written down.",
         ],
       },
       {
-        heading: "Findings",
+        heading: "The value",
         body: [
-          "GDP per capita is positively associated with Life Ladder and survives the five controls: coefficient 0.462 [95% CI 0.212, 0.711], p < 0.001, N = 144 countries in 2019. Unemployment, urbanization, and inflation are also independently associated; life expectancy and internet use are not once GDP is in the model.",
-          "There is no evidence of a diminishing-returns quadratic (p = 0.222) or a GDP × unemployment interaction (p = 0.259). The GDP coefficient stayed within 0.409–0.497 across sensitivity checks and the pooled panel.",
+          "A result you can lean on. GDP per capita stays positively associated with life satisfaction after five controls (coefficient 0.462, 95% CI 0.21 to 0.71, 144 countries), holds across five sensitivity checks and a pooled panel, and shows no diminishing-returns curve. Everything reruns from one entry point, so a skeptic can check it.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "Worth knowing",
         body: [
-          "Data feasibility came before code: OECD well-being data covered only ~38–41 countries against 144–168 for WHR/World Bank, so it was ruled out. The report's decomposition columns were rejected as predictors after the arithmetic check. The primary year was chosen for maximum complete-case coverage, not recency, and that choice is documented.",
-          "The result is a pipeline, not a notebook: numbered scripts, a single run_all entry point, renv.lock, and tests that check the chain rather than the headline coefficients.",
-        ],
-      },
-      {
-        heading: "Limitations",
-        body: [
-          "The data are observational, cross-sectional, and country-level. Social support, trust, and inequality are omitted because no adequate free, independent source was found. GDP and internet use are collinear enough (VIF ≈ 8.5–8.7) that internet use's independent association cannot be cleanly separated. Life Ladder is a three-year rolling average matched to single-year World Bank predictors.",
-          "Thirteen limitations are documented in the case study; none are softened into a causal claim.",
+          "The data are observational, cross-sectional and country-level, so every coefficient is an association and never a causal claim. Thirteen limitations are documented and none are softened.",
         ],
       },
     ],
@@ -866,7 +785,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "Does personalized news exposure cost people diversity? A reproducible analysis of 8.6 million Microsoft News impressions for the TECHNATION Behind the Feed challenge, with Margil Parekh.",
+      "A news feed decides what millions of people see. 8.6 million Microsoft News impressions show whether personalization narrows that view, and what widening it would cost. Built with Margil Parekh for TECHNATION.",
     tags: ["Python", "pandas", "Jupyter", "scikit-learn", "matplotlib"],
     links: {
       github: "https://github.com/suryalionael/information-diversity",
@@ -922,28 +841,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Question",
+        heading: "Why it matters",
         body: [
-          "A news feed decides which stories millions of people see. If it reflects only what each person already clicks, readers could end up with a thinner slice of the news without noticing. We set out to measure whether exposure mirrors the catalogue, whether it narrows over time, and what diversity would cost a recommender.",
+          "If a feed only reflects what each person already clicks, readers can end up with a thinner slice of the news without noticing. Whether that is happening is a question for evidence, not opinion.",
         ],
       },
       {
-        heading: "What we found",
+        heading: "Why I built it",
         body: [
-          "Exposure did not mirror the catalogue: entertainment received 5.08× its catalogue share while sports — 29.7% of articles — received 0.37×, and over-exposure was unrelated to click-through rate. The top 1% of shown articles took 34.7% of impressions. Exposure leaned only modestly toward users' past favourites (1.11× a history-blind baseline) and stayed broader than clicks.",
-          "In simulation, the most accurate strategy was also the narrowest, but diversity was cheap to add: MMR re-ranking at λ = 0.5 increased categories in the top 10 by 89% for a 3.2% drop in nDCG@10.",
+          "We took on TECHNATION's Behind the Feed challenge to put numbers on it: does exposure mirror the catalogue, does it narrow, and what would diversity cost a recommender? Every headline number is traceable to its denominator, filters and source notebook.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "The analysis is a pipeline, not a notebook pile: four notebooks generated from scripts, a single command to rebuild every figure and the PDF, and a provenance file for every headline number. Tests run the whole chain on a synthetic fixture so results are never used to test themselves.",
+          "Exposure did not mirror the catalogue. Entertainment received 5.08× its catalogue share while sports, 29.7% of articles, received 0.37×, and the top 1% of shown articles took 34.7% of impressions. Diversity turned out to be cheap: in simulation, re-ranking raised the categories in the top 10 by 89% for a 3.2% drop in nDCG@10. That makes diversity a design choice rather than a sacrifice.",
         ],
       },
       {
-        heading: "Limitations",
+        heading: "Worth knowing",
         body: [
-          "MIND covers one week of US Microsoft News; it does not represent Canadian audiences or the wider internet. Logs are observational, so associations are not causal, and the observed impressions were produced by MSN's own recommendation system. No demographic attributes exist and none are inferred.",
+          "MIND covers one week of US Microsoft News, so it does not represent Canadian audiences or the wider internet. The logs are observational, the impressions were produced by MSN's own system, and no demographic attributes are used or inferred.",
         ],
       },
     ],
@@ -976,7 +894,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "Where, when, and why do TTC delays concentrate — and what predicts a major delay? A reproducible R + PostgreSQL pipeline over 1,251,597 reported incidents, with logistic and negative binomial models.",
+      "A network-wide average hides where transit delay really sits. 1.25 million TTC incidents show which lines carry the problem and when the long delays hit: overnight, not the PM rush.",
     tags: ["R", "SQL", "PostgreSQL", "tidyverse", "MASS", "pROC", "rmarkdown"],
     links: {
       github: "https://github.com/suryalionael/ttc-delay-analysis",
@@ -1039,38 +957,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "TTC service planning has limited recovery time, vehicles, and staff. A network-wide average hides the fact that bus, streetcar, and subway delays behave differently, and that a small number of lines and locations carry a large share of the problem.",
-          "The analysis asks where, when, and why delays concentrate, and which factors are associated with a reported delay lasting 15 minutes or more.",
+          "TTC service planners have limited recovery time, vehicles and staff. A network-wide average hides the fact that bus, streetcar and subway delays behave differently and that a small number of lines carry a large share of the problem.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "An R + PostgreSQL pipeline over 1,251,597 incidents from 2014 to 2026: ingest every City of Toronto resource, harmonise the schemas, load PostgreSQL, build the analytical views in SQL, then fit and diagnose two models in R. The pre-registered analysis plan was committed before any model was estimated.",
-          "Bus is 64.8% of incidents and 83.9% of reported delay minutes. The top 5 streetcar lines are 74.0% of streetcar delay minutes, while the top 10 bus lines are only 17.4% of bus delay — the bus problem is network-wide, the streetcar problem is line-specific.",
+          "I wanted to answer a planner's questions directly: where, when and why delays concentrate, and what predicts a major one. The analysis plan was committed before any model was fitted, so the findings are not a search for something interesting.",
         ],
       },
       {
-        heading: "Findings",
+        heading: "The value",
         body: [
-          "Major delays peak overnight, not in the PM rush: the 15-minute-plus rate is 57.3% at 03:00 on bus and 53.4% at 03:00 on streetcar. Hour 3 has an odds ratio of 1.71 relative to midnight; the PM peak is lower than midnight. The pre-specified PM-peak hypothesis is not supported.",
-          "The overall major-delay rate is 25.7%. Bus is highest at 34.5%, streetcar 20.5%, and subway 2.65%. The logistic model reaches AUC 0.756 (95% CI 0.753–0.759) on the 2024 holdout and under-predicts 2024 severity (mean 24.2% vs observed 28.1%). COVID has a negative binomial rate ratio of 0.79.",
+          "The bus problem is network-wide (the top 10 bus lines are only 17.4% of bus delay) while the streetcar problem is line-specific (the top 5 lines are 74.0% of streetcar delay minutes), which means different fixes. And the PM-peak hypothesis I set out to test was not supported: major delays peak overnight, with 57.3% of bus incidents at 03:00 lasting 15 minutes or more.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "Worth knowing",
         body: [
-          "The SQL does the heavy aggregation: line/location ranks, 28-day rolling averages, year-over-year change, and cumulative shares live in versioned views, and R reads those views instead of re-implementing the same group-bys. The universe is one grain, not one script per chart.",
-          "The measurement caveats are part of the result: 1,233 records contain a 999-minute placeholder, legacy bus/streetcar files use coarse cause labels, and the 2025 schema renames routes to lines. Those are documented in the limitations instead of quietly dropped.",
-        ],
-      },
-      {
-        heading: "Limitations",
-        body: [
-          "Reporting bias: an incident only appears if someone reports it and a delay code is assigned. There is no ridership, weather, construction, or staffing denominator. Cause categories are coarse before 2021, the 2025 schema breaks the legacy route coding, and the final month of the rolling extract may be partial.",
-          "The 2024 holdout is one year and is harder than the training period. VIF is high for the line-group specification because line groups nest inside modes. Every model result is an association, not a causal effect.",
+          "An incident only appears if someone reports it, and there is no ridership, weather or staffing denominator. The 2024 holdout is a single, harder year. Every model result is an association, not a causal effect.",
         ],
       },
     ],
@@ -1101,7 +1008,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "Production-style batch ETL for a real retail dataset: validation, a star-schema warehouse, Airflow orchestration, and reruns that are safe by design.",
+      "Raw retail exports can't be reported on safely. This pipeline turns them into a warehouse dashboards can trust, and can be re-run after any failure without double counting.",
     tags: ["Python", "Airflow", "PostgreSQL", "Docker", "pytest"],
     links: {
       github: "https://github.com/suryalionael/retail-sales-etl-pipeline",
@@ -1157,33 +1064,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Retail leaders need reliable reporting across time, product category, and market — but raw transaction exports are inconsistent and unsafe to report on directly. The goal: turn them into a governed warehouse model that BI dashboards can trust.",
+          "Retail leaders need reliable numbers across time, product category and market, but raw transaction exports contain cancelled orders, missing customers and inconsistent codes. Reporting straight from them means different people get different answers.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A batch ETL pipeline with an explicit definition of done: a fresh clone can install dependencies, pass tests, start the Docker stack, trigger the Airflow DAG, and load the warehouse — with incremental reruns that never double-count.",
+          "Safe reruns were the requirement I cared about most. Pipelines fail, and a pipeline you can't safely re-run is one you can't operate. Quality checks sit at the boundary so bad records are caught before load instead of discovered in a dashboard.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Idempotence was treated as a requirement, not a nice-to-have: pipelines fail, and a pipeline you can't safely re-run is a pipeline you can't operate. Validation runs before load so data quality problems surface at the boundary. The star schema trades storage for query clarity — the right trade for a reporting warehouse.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A reproducible warehouse stack with CI running lint and pytest on every push, ready for Power BI on top. The pipeline patterns here — validation gates, incremental loads, safe retries — are the same ones the streaming pipeline later applied in real time.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Batch ETL is where pipeline discipline is learned: if reruns aren't safe and quality isn't checked at the boundary, everything downstream inherits the problem.",
+          "A warehouse that gives revenue and merchandising questions one consistent answer, with reruns and backfills that are safe by design. A fresh clone can install, pass tests, start the stack and load the warehouse end to end. The same habits, validation gates and safe retries, carried into the streaming pipeline later.",
         ],
       },
     ],
@@ -1206,7 +1101,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "A tested dbt project turning the real Olist e-commerce dataset into a single source of truth for revenue, customers, and product performance.",
+      "When teams compute revenue differently, you get three dashboards and three answers. This project defines revenue once, tests it, and makes every report agree.",
     tags: ["dbt", "PostgreSQL", "SQL", "Docker", "Power BI"],
     links: {
       github: "https://github.com/suryalionael/dbt-ecommerce-analytics-mart",
@@ -1262,33 +1157,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Every team that computes revenue slightly differently eventually has three dashboards with three answers. The point of an analytics mart is one tested definition of the business — this project builds that for a real e-commerce dataset.",
+          "Every team that computes revenue slightly differently eventually has three dashboards with three answers, and the argument becomes about whose number is right instead of what to do about it.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A dbt project with a disciplined staging → intermediate → marts flow: 14 models, a single revenue macro used everywhere, explicit fact grains, and consumer marts for core, customer, and finance questions — tested end-to-end against real data in CI.",
+          "I wanted to show what one trusted definition of a business looks like on a real dataset, Olist's Brazilian e-commerce data. Revenue lives in one macro, so a change is made once and every mart agrees. Tests encode business rules, such as customer spend reconciling across marts and revenue never being negative.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Revenue lives in one macro, not in every model that needs it — change it once, every mart agrees. Singular tests encode business invariants (customer spend must reconcile across marts; revenue is never negative) rather than just column-level checks. And the whole project runs against the real Olist data in CI, because models that only pass on toy data haven't been tested.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A warehouse where the order-line fact, the customer dimension, and the monthly revenue series all provably agree — with lineage from raw source to Power BI exposure, and CI that would catch a definition drifting.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Analytics engineering is API design for data: the grain, the definitions, and the tests are the contract. dbt's real value isn't SQL templating — it's making that contract enforceable.",
+          "The order-line fact, the customer dimension and the monthly revenue series provably agree, with lineage from the raw source to the Power BI exposure and CI that would catch a definition drifting. Fourteen models run against the real data, not a toy sample.",
         ],
       },
     ],
@@ -1312,7 +1195,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "A reproducible PostgreSQL + PostGIS platform that turns 20 years of Toronto's official collision data into findings a city team could defend — from Open Data to a Power BI dashboard.",
+      "Raw collision counts mostly show where the people are, not where roads are dangerous. Twenty years of Toronto data turned into findings a city team could defend.",
     tags: ["PostgreSQL", "PostGIS", "Python", "Power BI", "pytest", "Docker"],
     links: {
       github:
@@ -1370,27 +1253,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Collision counts show where severe crashes happened, but not where risk is concentrated: a large, busy neighbourhood accumulates more collisions almost by construction. The goal was a platform that answers what, where, when, and who honestly — normalizing where a fair denominator exists and saying so where it doesn't.",
+          "Collision counts say where severe crashes happened, not where risk is concentrated: a large, busy neighbourhood accumulates more collisions almost by construction. Acting on raw counts points attention at the wrong places.",
         ],
       },
       {
-        heading: "Findings",
+        heading: "Why I built it",
         body: [
-          "The fatal share of KSI collisions rose from under 12% (2006–2012) into a 13–22% range from 2013 onward, even as raw counts fell. Pedestrians and cyclists were involved in the majority of KSI collisions in every year. West Humber-Clairville ranks first by raw count but 120th of 158 once normalized by land area.",
+          "So the question became what, where, when and who, answered honestly: normalized where a fair denominator exists, and said plainly where it doesn't. Every layer builds on the one below, and no business logic hides in the dashboard. Even the 44.7% spatial match rate is reported rather than hidden, because most severe collisions happen midblock.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "No layer skips the one below it: the dashboard never touches raw data, and no business logic is defined in DAX that isn't already in SQL. The spatial match radius was derived from the observed distance distribution and cross-validated against the source data's own location fields, and the 44.7% match rate is reported as expected rather than hidden — most severe collisions happen midblock.",
+          "Findings that change the conversation. West Humber-Clairville ranks first by raw count but 120th of 158 once normalized by land area. The fatal share of severe collisions rose from under 12% (2006 to 2012) to 13 to 22% from 2013, even as raw counts fell, and pedestrians and cyclists were involved in the majority every year. Anyone can explore it on the live dashboard.",
         ],
       },
       {
-        heading: "Limitations",
+        heading: "Worth knowing",
         body: [
-          "KSI captures only collisions where someone was killed or seriously injured. Traffic counts are not temporally aligned with collision history, so the exposure metric compares intersections cross-sectionally, never as a trend.",
+          "The data covers only collisions where someone was killed or seriously injured. Traffic counts are not aligned in time with collision history, so exposure compares intersections cross-sectionally and never as a trend.",
         ],
       },
     ],
@@ -1429,7 +1312,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "An end-to-end churn system for telecom: calibrated XGBoost, SHAP explanations, ROI-optimized thresholds, and FastAPI + Streamlit serving with drift monitoring.",
+      "Blanket retention discounts burn budget on customers who were never leaving. This system finds who is worth an offer, which offers pay for themselves, and why each customer is flagged.",
     tags: ["XGBoost", "SHAP", "Optuna", "FastAPI", "Streamlit"],
     links: {
       github:
@@ -1494,34 +1377,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Acquiring a telecom customer costs several times more than retaining one, but blanket retention discounts burn budget on customers who were never leaving. The useful question isn't who might churn — it's which interventions are worth their cost.",
+          "Winning a telecom customer costs several times more than keeping one, but discounting everyone wastes money on people who were staying anyway. The useful question is not who might churn. It is which interventions are worth their cost.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A complete ML system, not a notebook: validated data in, compared and tuned models, calibrated probabilities, a threshold optimized for net savings, SHAP explanations per customer, and a served API + dashboard with drift monitoring for life after deployment.",
+          "A model's job ends at a probability. A system's job ends at a decision. So I carried it all the way: probabilities are calibrated before any threshold is set, the threshold maximizes net savings after incentive costs, and every flag comes with the reasons behind it.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "PR-AUC is treated as the primary comparison metric because churn is imbalanced and ROC-AUC flatters weak minority-class performance. Calibration comes before thresholding — an uncalibrated probability can't be converted to dollars. And the final threshold maximizes simulated business savings including incentive cannibalization, which is the number a retention team actually optimizes.",
+          "In simulation, a net saving of about $20,000 and 86.5% campaign ROI against doing nothing, at 0.847 ROC-AUC and 0.657 PR-AUC on holdout. The public dashboard lets anyone move the retention-offer threshold and watch the savings change, or score a customer in the browser with a calibrated logistic model (0.850 ROC-AUC on held-out data).",
         ],
       },
       {
-        heading: "Results",
+        heading: "Worth knowing",
         body: [
-          "Calibrated XGBoost at 0.847 ROC-AUC and 0.657 PR-AUC on holdout, with a simulated net saving of about $20,000 and 86.5% campaign ROI against a do-nothing baseline. The standalone source repository is private; the full write-up and structure are documented in the portfolio monorepo.",
-          "A public live dashboard on the same IBM Telco data lets anyone explore churn by tenure and segment, set a retention-offer threshold and see the savings move, and score a customer in the browser with a calibrated logistic model (0.850 ROC-AUC on held-out data).",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "A model's job ends at a probability; a system's job ends at a decision. Calibration, thresholds, explanations, and drift monitoring are what turn the first into the second.",
+          "The savings and ROI are simulated. The standalone source repository is private; the full write-up is documented in the portfolio monorepo.",
         ],
       },
     ],
@@ -1551,7 +1427,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "SKU-level demand forecasting with honest evaluation: a like-for-like walk-forward test of four forecasters, reporting bias next to accuracy — and correcting its own headline claim.",
+      "A forecast only helps if it beats what a planner would do anyway and its mistakes are the cheap kind. Four forecasters tested fairly, with the catch shown: the most accurate one under-orders.",
     tags: ["Prophet", "XGBoost", "pandas", "Docker", "pytest"],
     links: {
       github: "https://github.com/suryalionael/Retail-Demand-Forecasting",
@@ -1608,34 +1484,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Inventory planning lives and dies on demand forecasts: order too little and you stock out, too much and capital sits on shelves. The question for any forecasting system is whether it actually beats the naive approach a planner would use anyway.",
+          "Order too little and you stock out. Order too much and capital sits on shelves. For any forecasting system the real question is whether it beats the naive approach a planner would use anyway, and what its mistakes cost.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A forecasting system built around a backtesting framework rather than a single model: seasonal naive, a moving average, Prophet, and XGBoost forecast the same 20 SKUs from the same 12 dates for the same 14 days ahead, and are judged on out-of-sample error and bias, not preference.",
+          "I built the evaluation first and the models second. Four forecasters predict the same 20 SKUs from the same dates, and are judged out of sample on error and bias, not on preference. Bias sits next to accuracy because over- and under-stocking do not cost the same.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "The baseline comes first — a model only earns complexity by beating seasonal-naive out of sample. Walk-forward validation over a single train/test split, because retail demand drifts and a one-split score is a lucky draw. And bias is reported alongside MAE, because a symmetric error metric hides the asymmetric costs of over- and under-stocking.",
+          "XGBoost cuts error by 30% against seasonal naive (WAPE 1.14 to 0.80) and is best on 18 of 20 SKUs. But it forecasts only 61% of what customers ordered, because it predicts a typical day and skips wholesale spikes. A planner would feel that as stock-outs. Seeing both numbers is the point: accuracy alone would have hidden the cost.",
         ],
       },
       {
-        heading: "Results",
+        heading: "Worth knowing",
         body: [
-          "XGBoost cuts error by 30% against seasonal naive (WAPE 1.14 → 0.80) and 18% against the 28-day average, and is best on 18 of 20 SKUs. But it buys that accuracy by under-forecasting: trained to minimise absolute error, it predicts a typical day and skips wholesale spikes, so its forecasts total only 61% of what customers ordered — a planner would feel that as stock-outs.",
-          "An earlier version of the project reported an 87% error cut. Re-running it like for like showed that figure compared the baseline on ten SKUs combined against XGBoost on one SKU, one step ahead. The README, this page, and the live dashboard now carry the corrected number.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Forecast accuracy claims are only as good as the validation that produced them — including my own. An error metric alone hides the cost a planner actually pays; bias belongs next to it.",
+          "An earlier version of this project claimed an 87% error cut. Re-running it like for like showed that figure compared the baseline on ten SKUs combined against XGBoost on one SKU, one step ahead. The README, this page and the live dashboard now carry the corrected number.",
         ],
       },
     ],
@@ -1658,7 +1527,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "What trends on YouTube, and where: 2.9M daily trending-list entries across 11 countries, with the popular \"viral title rules\" tested as effect sizes — and none of them holding up.",
+      "Creator advice says shout in the title, add an emoji, post at the right hour. 2.9M trending entries across 11 countries put those rules to a test, and none of them holds up.",
     tags: ["pandas", "DuckDB", "SciPy", "Effect sizes", "Data viz"],
     links: {
       github: "https://github.com/suryalionael/youtube-trending-eda",
@@ -1711,28 +1580,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Creator advice is full of rules — shout in the title, add an emoji, post on a weekday afternoon. With trending lists from 11 countries, they can be tested instead of repeated.",
+          "Creators are told to write in ALL CAPS, add an emoji, ask a question, post in a golden hour. Advice like that is repeated far more often than it is tested, and following it changes how people write for no proven gain.",
         ],
       },
       {
-        heading: "Findings",
+        heading: "Why I built it",
         body: [
-          "Trending is local: 89.7% of trending videos trend in only one country, and just 228 trended in all 11. The exception is the English-speaking trio — 75% of US trending videos also trend in Canada, and the UK shares about half its list with both.",
-          "No title or timing rule helps. ALL CAPS (d = −0.15), question marks (d = −0.20), and titles over 70 characters (d = −0.15) all come with fewer views, and the weekday 14:00–18:00 UTC \"golden hour\" produces more trending videos but 6% fewer views each — it reflects when people upload, not what performs.",
+          "Trending lists from 11 countries made the rules testable. I report effect sizes instead of p-values, because with half a million videos every difference is \"significant\" and says nothing about whether it matters.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Effect sizes over significance tests, because at this sample size every difference is \"significant\". Peak views per video rather than per daily entry, so long-trending videos are not counted dozens of times. And an explicit date window, because the dataset resumes in late 2026 after a gap.",
+          "None of the five title and timing rules helps views. ALL CAPS (d = −0.15), question marks (d = −0.20) and titles over 70 characters (d = −0.15) all come with fewer views, and the weekday \"golden hour\" yields more trending videos but 6% fewer views each: it shows when people upload, not what performs. Trending is also local: 89.7% of trending videos trend in only one country.",
         ],
       },
       {
-        heading: "Lessons learned",
+        heading: "Worth knowing",
         body: [
-          "The original write-up reported a real golden-hour effect from a notebook whose outputs were never saved. Re-running it end to end overturned that claim — the README now says so.",
+          "The original write-up reported a real golden-hour effect, from a notebook whose outputs were never saved. Re-running it end to end overturned that claim, and the README now says so.",
         ],
       },
     ],
@@ -1755,7 +1623,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "Hyperlocal flood-risk early warning for 15 Jakarta neighbourhoods: calibrated multi-horizon XGBoost with SHAP explanations in Bahasa Indonesia and an offline map dashboard.",
+      "Jakarta's flood warnings are district-level and often too late to evacuate a neighbourhood. FloodCast gives responders a probability per neighbourhood, hours ahead, in plain Bahasa Indonesia.",
     tags: ["XGBoost", "Optuna", "SHAP", "Leaflet", "Python"],
     links: {
       github:
@@ -1812,33 +1680,27 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Jakarta floods every rainy season, and the Ciliwung corridor is among the hardest hit — yet early warning is district-level and often too late for neighbourhood evacuation. Responders need probabilities per kelurahan, hours ahead.",
+          "Jakarta floods every rainy season, and the Ciliwung corridor is among the hardest hit. Early warning is district-level and often arrives too late for neighbourhood evacuation. Responders need probabilities per kelurahan, hours ahead.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A multi-horizon prediction system that outputs calibrated flood probabilities at 6, 12, and 24 hours for 15 pilot neighbourhoods, classifies them into the four operational alert levels responders already use (Aman → Awas), and explains every prediction in plain Bahasa Indonesia.",
+          "It began as a datathon entry, and I treated the constraints as design decisions. A missed flood costs more than a false alarm, so alerts are tuned to keep at least 70% recall: a policy choice written in code. The dashboard runs fully offline, because disaster tooling that fails during the disaster it predicts is decoration.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Flood events occur in only ~2–8% of hours, so imbalance is handled explicitly: weighted training plus a threshold sweep that maximizes F1 subject to a minimum 70% recall — because in early warning, a missed flood costs more than a false alarm. The dashboard runs fully offline by design; infrastructure that fails during the disaster it predicts is decoration.",
+          "Calibrated flood probabilities at 6, 12 and 24 hours for 15 pilot neighbourhoods, mapped to the four alert levels responders already use (Aman to Awas) and explained in Bahasa Indonesia for residents and emergency teams, not data scientists.",
         ],
       },
       {
-        heading: "Results",
+        heading: "Worth knowing",
         body: [
-          "An end-to-end system built under datathon constraints: real messy data from three sources, calibrated multi-horizon models, SHAP-backed advisories for three audiences, and a map dashboard that runs from a single local command.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Model metrics have operational meaning: choosing a recall floor is a policy decision expressed in code. Competition deadlines don't excuse unstructured code — the modular package made every late-stage change cheaper.",
+          "This is a pilot built under datathon constraints, covering 15 neighbourhoods. Flood events occur in only about 2 to 8% of hours, so imbalance is handled explicitly in training and in the alert threshold.",
         ],
       },
     ],
@@ -1864,7 +1726,7 @@ export const projects: Project[] = [
     year: "2025",
     live: true,
     summary:
-      "Responsive marketing website for a Canadian vocational training centre — built with HTML, CSS, and JavaScript. No framework, no build step, no unnecessary complexity.",
+      "For a vocational training centre, the website is the first impression and often the deciding one. A fast, clear site that takes prospective students from question to application, built without a framework.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
     links: {
       demo: "https://aspentrainingcentre.ca",
@@ -1899,21 +1761,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Aspen Training Centre needed a professional web presence to showcase their vocational programs, communicate their educational philosophy, and make it easy for prospective students to find course information.",
+          "Prospective students compare training options, often on a phone, and need to find programs, courses and how to apply without hunting. For a training centre the website is frequently the first contact and the one that decides.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A clean, typography-driven marketing site built from scratch with HTML, CSS, and JavaScript. The design prioritises content clarity and fast load times over unnecessary complexity. Pages are structured around the training centre's core content — programs, courses, and admissions — with clear navigation and mobile-first responsive layout.",
+          "Content clarity and speed matter more than cleverness here. Plain HTML, CSS and JavaScript means fast loads and nothing extra to maintain or break, which is the right size for a content-focused site.",
         ],
       },
       {
-        heading: "Outcome",
+        heading: "The value",
         body: [
-          "A production website serving as the training centre's primary online presence. The site has received positive client feedback on its improved mobile experience and clearer information architecture.",
+          "Live as the centre's main online presence, with positive client feedback on the improved mobile experience and the clearer way the programs and admissions information are organized.",
         ],
       },
     ],
@@ -1936,7 +1798,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "Heritage festival website for the Delta Mill Society — a two-day event site with programme details, venue histories, and ticketing. Built with HTML, CSS, and JavaScript.",
+      "A heritage festival depends on people knowing what is on, where, and how to get in. One site for the Delta Mill Society's programme, venues and tickets, in the spirit of the event.",
     tags: ["HTML", "CSS", "JavaScript", "Event Website"],
     links: {
       demo: "https://deltaharvestfestival.ca",
@@ -1971,21 +1833,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "The Delta Mill Society needed a website to promote their annual Harvest Festival — a two-day heritage event at the Old Stone Mill and Old Town Hall in Delta, Ontario. The site needed to communicate the weekend programme, venue details, and ticket information clearly while reflecting the heritage character of the event.",
+          "The Delta Mill Society's Harvest Festival runs for one weekend at the Old Stone Mill and Old Town Hall. Visitors need the programme, venue details and ticket information quickly, and every question the site answers is one the organizers don't have to.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A single-page multi-section website that guides visitors through the weekend programme, musical performances, venue histories, and ticketing information. The design uses scroll-driven storytelling, large typography, and historical imagery to convey the festival's heritage atmosphere.",
+          "The site had to feel like the event. Scroll-driven storytelling, large type and historical imagery carry the heritage atmosphere, while the schedule and the maps stay one tap away.",
         ],
       },
       {
-        heading: "Outcome",
+        heading: "The value",
         body: [
-          "A production website serving as the festival's primary information source and promotional tool, with downloadable schedules and integrated venue maps.",
+          "The festival's primary information source and promotional tool, with downloadable schedules and integrated venue maps.",
         ],
       },
     ],
@@ -2008,7 +1870,7 @@ export const projects: Project[] = [
     year: "2026",
     live: true,
     summary:
-      "Academic portfolio for a human geographer and educator — a comprehensive personal site with biography, teaching experience, research, events, and publications. Built with HTML, CSS, and JavaScript.",
+      "Decades of teaching, research and community work needed one navigable home. A portfolio for a human geographer and educator that serves students, colleagues and conference organizers alike.",
     tags: ["HTML", "CSS", "JavaScript", "Academic Portfolio"],
     links: {
       demo: "https://nelcoloma-moya.ca",
@@ -2043,21 +1905,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Professor Nel Coloma-Moya needed a professional academic portfolio to consolidate her biography, teaching experience, research, community events, and publications in one place. The site needed to serve multiple audiences — students, colleagues, conference organizers, and collaborators — while reflecting the depth of decades of work.",
+          "An academic's reputation is spread across courses, research, events and community work. Students, colleagues, conference organizers and collaborators each look for something different, and each should find it without wading through the rest.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A comprehensive academic portfolio with nine content sections, an interactive educational journey timeline, detailed teaching history, community events archive, and integrated contact. The design prioritises content hierarchy and readability across devices, making decades of work navigable without overwhelming the visitor.",
+          "Content hierarchy came first. Nine sections, an interactive timeline of her educational journey, a teaching history and an events archive are structured so decades of work stay navigable instead of overwhelming.",
         ],
       },
       {
-        heading: "Outcome",
+        heading: "The value",
         body: [
-          "A production website serving as the professor's primary academic presence online, consolidating teaching, research, community-building, and publications into one accessible, well-organized digital format.",
+          "Her primary academic presence online, bringing teaching, research, community-building and publications together in one accessible, well-organized place.",
         ],
       },
     ],
@@ -2083,7 +1945,7 @@ export const projects: Project[] = [
     year: "2025",
     live: false,
     summary:
-      "Deterministic CV generation for a real HR team: pulls employee data from Drive and Sheets, fills a branded template, and exports PDF + DOCX — no code required by the user.",
+      "Assembling employee CVs by hand is slow and error-prone. A menu button now gives the HR team at PT Magna Solusi Indonesia every CV in PDF and Word, the same way every time.",
     tags: ["Google Apps Script", "Drive API", "Docs API", "Sheets"],
     links: {
       github:
@@ -2140,33 +2002,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "HR at PT Magna Solusi Indonesia assembled employee CVs by hand from scattered sources — Drive documents, form responses, old CVs — a slow, error-prone process repeated for every request.",
+          "HR at PT Magna Solusi Indonesia was assembling employee CVs by hand from Drive documents, form responses and old CVs. That is slow, repeated for every request, and a CV is a document people rely on, so mistakes matter.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A Google Apps Script system that generates every CV from a Sheets menu: data flows from repositories through per-field prioritization into a branded template, and out as PDF and DOCX per employee. Deliberately no AI and no external APIs — the output must be deterministic and auditable, because it's a legal-adjacent HR document.",
+          "It was my first software used by people who weren't me, and the constraints shaped it: HR can't touch code, and the output has to be deterministic and auditable. So there is no AI and no external API, only structured logic that behaves the same way every time. It is layered and tested because the next person to maintain it won't be the person who wrote it.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Apps Script is usually written as one long function; this is a layered architecture — controllers, services, repositories, a template engine, and utilities — with a per-module test suite, because the person maintaining it next won't be the person who wrote it. Per-field source prioritization (rather than per-document) means one missing form answer doesn't block a CV.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A tool in real use by a real HR team, operated entirely from a spreadsheet menu with idempotent setup, logging, and error handling. My first shipped software with users who weren't me.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Constraints are design inputs: 'no code access for the user' and 'must be auditable' shaped better architecture than freedom would have. Boring, deterministic technology was the correct choice — the craft is in the structure.",
+          "HR runs it from a spreadsheet menu and gets a PDF and a DOCX per employee. Sources are prioritized field by field, so one missing form answer doesn't block a CV and partial data still produces a complete document. In real use at PT Magna Solusi Indonesia.",
         ],
       },
     ],
@@ -2191,7 +2041,7 @@ export const projects: Project[] = [
     year: "2026",
     live: false,
     summary:
-      "A discrete-event simulation answering a real capital question: how many elevators does a five-floor commercial building actually need — one, two, or three?",
+      "Elevator capacity is a one-time capital decision with a permanent consequence. A simulation shows what each extra elevator really buys in waiting time, so the choice rests on numbers.",
     tags: ["Python", "SimPy", "NumPy", "matplotlib"],
     links: {
       github:
@@ -2244,33 +2094,21 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: "Problem",
+        heading: "Why it matters",
         body: [
-          "Elevator capacity is a one-time capital decision with a permanent service consequence. Undersize and tenants wait every day; oversize and the building paid for steel it didn't need. Intuition can't answer this — queueing dynamics are famously counterintuitive.",
+          "Undersize and tenants wait every day. Oversize and the building paid for steel it didn't need. Queueing behaviour is famously counterintuitive, so intuition is a poor guide to how many elevators a five-floor commercial building actually needs.",
         ],
       },
       {
-        heading: "Solution",
+        heading: "Why I built it",
         body: [
-          "A SimPy discrete-event simulation of a five-floor commercial building under realistic time-varying demand, comparing one, two, and three elevators under a cooperative SCAN policy, and reporting the full waiting-time distribution for each.",
+          "It started as a course project (BDA450 at Seneca), and I treated it as a real question: one, two or three elevators? Demand follows a morning rush, lunch spikes and an evening exodus, because uniform arrivals would make every option look fine. Results are percentiles, not just averages, because a mean wait of 40 seconds means nothing to the person who waited six minutes.",
         ],
       },
       {
-        heading: "Engineering decisions",
+        heading: "The value",
         body: [
-          "Demand is non-homogeneous on purpose — peak-hour behavior is what sizing decisions are about, and uniform arrivals would hide it. Percentiles and extreme delays are first-class outputs, because a mean wait of 40 seconds is meaningless to the person who waited six minutes.",
-        ],
-      },
-      {
-        heading: "Results",
-        body: [
-          "A quantified cost-versus-service frontier for the building: how much waiting time each additional elevator buys, including its effect on worst-case delays and cross-floor fairness.",
-        ],
-      },
-      {
-        heading: "Lessons learned",
-        body: [
-          "Simulation is judgment infrastructure: it doesn't make the decision, it makes the trade-offs visible. And distributions beat averages every time someone's experience lives in the tail.",
+          "A cost-versus-service frontier: how much waiting time each additional elevator buys, including its effect on worst-case delays and fairness across floors. It doesn't make the decision. It makes the trade-offs visible so the decision can be a judgment about numbers.",
         ],
       },
     ],
