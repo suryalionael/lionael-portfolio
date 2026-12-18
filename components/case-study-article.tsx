@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/lib/projects";
+import { liveLink, type Project } from "@/lib/projects";
 import { ArchExplorer } from "@/components/arch-explorer";
 import { PhotoFade } from "@/components/photo-fade";
 import { BackLink } from "@/components/back-link";
@@ -7,6 +7,7 @@ import { BackLink } from "@/components/back-link";
 // Server-rendered case study body, shared by every /work/[slug] page.
 // Scroll reveals come from the ambient layer's [data-reveal] handling.
 export function CaseStudyArticle({ project }: { project: Project }) {
+  const live = liveLink(project);
   return (
     <article className="mx-auto max-w-[760px] px-6 pt-28 pb-16 md:pt-36">
       <BackLink />
@@ -28,15 +29,15 @@ export function CaseStudyArticle({ project }: { project: Project }) {
           {project.summary}
         </p>
 
-        {project.links.demo && (
+        {live && (
           <div className="mt-8 flex items-center gap-8">
             <a
-              href={project.links.demo}
+              href={live.href}
               target="_blank"
               rel="noopener noreferrer"
               className="u-link text-base font-medium text-paper"
             >
-              Live demo ↗
+              {live.label === "Dashboard" ? "Live dashboard" : "Live demo"} ↗
             </a>
           </div>
         )}

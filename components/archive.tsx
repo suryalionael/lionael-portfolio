@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { archiveProjects, disciplines, type Discipline } from "@/lib/projects";
+import {
+  archiveProjects,
+  disciplines,
+  liveLink,
+  type Discipline,
+} from "@/lib/projects";
 import { markBackToWork } from "@/components/featured-grid";
 import { skillMatchesProject, useSkillProof } from "@/components/skill-context";
 
@@ -69,16 +74,16 @@ export function Archive() {
                 : ""
             }`}
           >
-            <a
-              href={`/work/${project.slug}`}
-              onClick={markBackToWork}
-              data-cursor="Open"
-              className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-b border-white/[0.06] py-4 transition-[border-color,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white/20 sm:grid-cols-[3.5rem_minmax(10rem,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:hover:pl-3"
-            >
+            <div className="group relative grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-b border-white/[0.06] py-4 transition-[border-color,padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white/20 sm:grid-cols-[3.5rem_minmax(10rem,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)_5.5rem] md:hover:pl-3">
               <span className="order-2 font-mono text-[11px] text-neutral-400 sm:order-none">
                 {project.year}
               </span>
-              <span className="order-1 text-base font-medium text-neutral-200 transition-colors group-hover:text-paper sm:order-none">
+              <a
+                href={`/work/${project.slug}`}
+                onClick={markBackToWork}
+                data-cursor="Open"
+                className="order-1 text-base font-medium text-neutral-200 transition-colors group-hover:text-paper after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent sm:order-none"
+              >
                 <span style={{ viewTransitionName: `title-${project.slug}` }}>
                   {project.title}
                 </span>
@@ -88,24 +93,45 @@ export function Archive() {
                 >
                   →
                 </span>
-              </span>
+              </a>
               <span className="order-3 col-span-2 text-sm text-neutral-400 sm:order-none sm:col-span-1">
                 {project.discipline}
               </span>
               <span className="order-4 col-span-2 hidden truncate font-mono text-[11px] text-neutral-400 sm:order-none sm:col-span-1 sm:block">
                 {project.tags.slice(0, 4).join(" · ")}
               </span>
-              <span
-                aria-hidden="true"
-                className="order-2 hidden text-neutral-400 transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-paper sm:order-none sm:block"
-              >
-                →
-              </span>
-            </a>
+              <ArchiveEnd project={project} />
+            </div>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+// Last column: the dashboard/live link when the project has one, otherwise
+// the row's arrow. The link sits above the row's stretched title link.
+function ArchiveEnd({ project }: { project: (typeof archiveProjects)[number] }) {
+  const live = liveLink(project);
+  if (!live)
+    return (
+      <span
+        aria-hidden="true"
+        className="hidden justify-self-end text-neutral-400 transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-paper sm:block"
+      >
+        →
+      </span>
+    );
+  return (
+    <a
+      href={live.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="u-link relative z-10 order-5 col-span-2 justify-self-start text-sm text-neutral-300 transition-colors hover:text-paper sm:order-none sm:col-span-1 sm:justify-self-end"
+    >
+      {live.label} <span aria-hidden="true">↗</span>
+      <span className="sr-only"> — {project.title}</span>
+    </a>
   );
 }
 

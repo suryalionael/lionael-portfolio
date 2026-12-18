@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { featuredProjects, type Project } from "@/lib/projects";
+import { featuredProjects, liveLink, type Project } from "@/lib/projects";
 import { useRole } from "@/components/role-context";
 import { skillMatchesProject, useSkillProof } from "@/components/skill-context";
 
@@ -60,6 +60,7 @@ export function FeaturedGrid() {
 function ProjectCard({ project }: { project: Project }) {
   const image =
     project.thumb === "architecture" ? undefined : project.images?.[0];
+  const live = liveLink(project);
 
   return (
     <article data-cursor="View" className="group relative flex w-full flex-col">
@@ -113,14 +114,14 @@ function ProjectCard({ project }: { project: Project }) {
             →
           </span>
         </span>
-        {project.links.demo && (
+        {live && (
           <a
-            href={project.links.demo}
+            href={live.href}
             target="_blank"
             rel="noopener noreferrer"
             className="u-link relative z-10 text-neutral-400 transition-colors hover:text-paper"
           >
-            Live <span aria-hidden="true">↗</span>
+            {live.label} <span aria-hidden="true">↗</span>
             <span className="sr-only"> — {project.title}</span>
           </a>
         )}

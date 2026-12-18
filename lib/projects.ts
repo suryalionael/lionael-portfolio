@@ -24,7 +24,7 @@ export type Project = {
   featured?: boolean;
   summary: string;
   tags: string[];
-  links: { github?: string; demo?: string };
+  links: { github?: string; demo?: string; dashboard?: string };
   metrics: { value: string; label: string }[];
   architecture: { nodes: ArchNode[]; foundation: string[] };
   sections: { heading: string; body: string[] }[];
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     tags: ["Python", "GeoPandas", "PySAL", "Streamlit", "pytest"],
     links: {
       github: "https://github.com/suryalionael/nutrition-analytics-indonesia",
-      demo: "https://nutrition-analytics-indonesia.vercel.app",
+      dashboard: "https://nutrition-analytics-indonesia.vercel.app",
     },
     metrics: [
       { value: "67", label: "passing tests" },
@@ -630,7 +630,7 @@ export const projects: Project[] = [
     tags: ["FastAPI", "PostgreSQL", "scikit-learn", "SHAP", "dbt", "Terraform"],
     links: {
       github: "https://github.com/suryalionael/fraudlens",
-      demo: "https://fraudlens-lionael.vercel.app",
+      dashboard: "https://fraudlens-lionael.vercel.app",
     },
     metrics: [
       { value: "139", label: "Python tests — API, leakage, idempotency" },
@@ -1317,7 +1317,7 @@ export const projects: Project[] = [
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/case-studies/toronto-mobility-intelligence",
-      demo: "https://toronto-mobility-intelligence.vercel.app",
+      dashboard: "https://toronto-mobility-intelligence.vercel.app",
     },
     metrics: [
       { value: "91", label: "passing tests" },
@@ -1434,7 +1434,7 @@ export const projects: Project[] = [
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/machine-learning/customer-churn-prediction-telecom",
-      demo: "https://telco-churn-lionael.vercel.app",
+      dashboard: "https://telco-churn-lionael.vercel.app",
     },
     metrics: [
       { value: "0.847", label: "ROC-AUC on holdout" },
@@ -1555,7 +1555,7 @@ export const projects: Project[] = [
     tags: ["Prophet", "XGBoost", "pandas", "Docker", "pytest"],
     links: {
       github: "https://github.com/suryalionael/Retail-Demand-Forecasting",
-      demo: "https://retail-forecasting-lionael.vercel.app",
+      dashboard: "https://retail-forecasting-lionael.vercel.app",
     },
     metrics: [
       { value: "−30%", label: "WAPE vs seasonal naive, top 20 SKUs" },
@@ -1662,7 +1662,7 @@ export const projects: Project[] = [
     tags: ["pandas", "DuckDB", "SciPy", "Effect sizes", "Data viz"],
     links: {
       github: "https://github.com/suryalionael/youtube-trending-eda",
-      demo: "https://youtube-trending-eda.vercel.app",
+      dashboard: "https://youtube-trending-eda.vercel.app",
     },
     metrics: [
       { value: "488.9K", label: "distinct trending videos, 11 countries" },
@@ -2317,4 +2317,14 @@ export function adjacentProjects(slug: string): {
     prev: orderedProjects[i - 1] ?? null,
     next: orderedProjects[i + 1] ?? null,
   };
+}
+
+/** The one outbound "see it running" link: a live dashboard or a live site. */
+export function liveLink(
+  project: Project,
+): { href: string; label: string } | null {
+  if (project.links.dashboard)
+    return { href: project.links.dashboard, label: "Dashboard" };
+  if (project.links.demo) return { href: project.links.demo, label: "Live" };
+  return null;
 }
