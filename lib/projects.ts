@@ -58,7 +58,7 @@ export const projects: Project[] = [
     tags: ["Python", "GeoPandas", "PySAL", "Streamlit", "pytest"],
     links: {
       github: "https://github.com/suryalionael/nutrition-analytics-indonesia",
-      demo: "https://nutrition-analytics-indonesia.streamlit.app",
+      demo: "https://nutrition-analytics-indonesia.vercel.app",
     },
     metrics: [
       { value: "67", label: "passing tests" },
@@ -151,6 +151,13 @@ export const projects: Project[] = [
       },
     ],
     images: [
+      {
+        src: "/projects/dash-nutrition.png",
+        alt: "Live Nutrition Priority Index dashboard with province map and ranking",
+        caption: "Live dashboard — priority map, ranking, and validation against measured stunting",
+        width: 1440,
+        height: 900,
+      },
       {
         src: "/projects/nutrition-home.png",
         alt: "Nutrition Priority Index dashboard home page with national overview",
@@ -616,13 +623,14 @@ export const projects: Project[] = [
     group: "Featured Systems",
     discipline: "Data Science & ML",
     year: "2026",
-    live: false,
+    live: true,
     featured: true,
     summary:
       "A real-time fraud-scoring API that answers one question for an analyst — which transactions to investigate, and why — with leakage-safe features, SHAP explanations, and a hybrid ML-plus-rules risk engine.",
     tags: ["FastAPI", "PostgreSQL", "scikit-learn", "SHAP", "dbt", "Terraform"],
     links: {
       github: "https://github.com/suryalionael/fraudlens",
+      demo: "https://fraudlens-lionael.vercel.app",
     },
     metrics: [
       { value: "139", label: "Python tests — API, leakage, idempotency" },
@@ -701,6 +709,13 @@ export const projects: Project[] = [
         ],
       },
       {
+        heading: "Results",
+        body: [
+          "On a time-based hold-out (train on 1.2M transactions, test on the next 300K), logistic regression, LightGBM, and random forest all reach PR-AUC ≈ 0.044 against 0.036 for random order — exactly what a one-line rule, \"not the sender's first transaction\", scores. None of the 896,513 first transactions is labelled fraud; every other transaction carries the same ~4.4% rate whatever its merchant, city, channel, hour, or amount.",
+          "So the honest result is that the synthetic labels hold one pattern and nothing else for a model to learn. The live dashboard shows each check and runs the repo's risk engine in the browser.",
+        ],
+      },
+      {
         heading: "Limitations",
         body: [
           "The 5M-row dataset is synthetic (generated to mimic Nigerian banking patterns), so model scores say more about the pipeline than about real-world fraud. Latency has not been stress-tested at scale, drift monitoring and retraining are not implemented, and the API has no authentication. These are documented in the repository rather than hidden.",
@@ -711,6 +726,15 @@ export const projects: Project[] = [
         body: [
           "In fraud work, the leakage controls are the product. Most of the effort went into making sure a score could be defended — what data it used, when that data existed, and why the system acted on it.",
         ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-fraudlens.png",
+        alt: "Live FraudLens dashboard comparing fraud rates by merchant and the first-transaction rule",
+        caption: "Live dashboard — fraud by dimension, models against a one-line rule, and an in-browser scorer",
+        width: 1440,
+        height: 900,
       },
     ],
   },
@@ -1286,13 +1310,14 @@ export const projects: Project[] = [
     group: "Data Engineering",
     discipline: "Data Engineering",
     year: "2026",
-    live: false,
+    live: true,
     summary:
       "A reproducible PostgreSQL + PostGIS platform that turns 20 years of Toronto's official collision data into findings a city team could defend — from Open Data to a Power BI dashboard.",
     tags: ["PostgreSQL", "PostGIS", "Python", "Power BI", "pytest", "Docker"],
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/case-studies/toronto-mobility-intelligence",
+      demo: "https://toronto-mobility-intelligence.vercel.app",
     },
     metrics: [
       { value: "91", label: "passing tests" },
@@ -1371,6 +1396,13 @@ export const projects: Project[] = [
     ],
     images: [
       {
+        src: "/projects/dash-toronto.png",
+        alt: "Live Toronto road safety dashboard with neighbourhood map and yearly trend",
+        caption: "Live dashboard — neighbourhood map, yearly trend, and when and where people are hurt",
+        width: 1440,
+        height: 900,
+      },
+      {
         src: "/projects/toronto-mobility-overview.png",
         alt: "Toronto Mobility Intelligence dashboard overview with KSI totals, annual trend, and road-user involvement charts",
         caption: "Dashboard prototype — Overview page",
@@ -1395,13 +1427,14 @@ export const projects: Project[] = [
     group: "Machine Learning & Data Science",
     discipline: "Data Science & ML",
     year: "2026",
-    live: false,
+    live: true,
     summary:
       "An end-to-end churn system for telecom: calibrated XGBoost, SHAP explanations, ROI-optimized thresholds, and FastAPI + Streamlit serving with drift monitoring.",
     tags: ["XGBoost", "SHAP", "Optuna", "FastAPI", "Streamlit"],
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/machine-learning/customer-churn-prediction-telecom",
+      demo: "https://telco-churn-lionael.vercel.app",
     },
     metrics: [
       { value: "0.847", label: "ROC-AUC on holdout" },
@@ -1482,6 +1515,7 @@ export const projects: Project[] = [
         heading: "Results",
         body: [
           "Calibrated XGBoost at 0.847 ROC-AUC and 0.657 PR-AUC on holdout, with a simulated net saving of about $20,000 and 86.5% campaign ROI against a do-nothing baseline. The standalone source repository is private; the full write-up and structure are documented in the portfolio monorepo.",
+          "A public live dashboard on the same IBM Telco data lets anyone explore churn by tenure and segment, set a retention-offer threshold and see the savings move, and score a customer in the browser with a calibrated logistic model (0.850 ROC-AUC on held-out data).",
         ],
       },
       {
@@ -1492,6 +1526,13 @@ export const projects: Project[] = [
       },
     ],
     images: [
+      {
+        src: "/projects/dash-churn.png",
+        alt: "Live telco churn dashboard with churn by tenure and campaign economics",
+        caption: "Live dashboard — churn by tenure, campaign economics, and an in-browser customer scorer",
+        width: 1440,
+        height: 900,
+      },
       {
         src: "/projects/customer-churn.png",
         alt: "Customer Churn Prediction GitHub repository with system architecture",
@@ -1508,17 +1549,18 @@ export const projects: Project[] = [
     group: "Machine Learning & Data Science",
     discipline: "Data Science & ML",
     year: "2026",
-    live: false,
+    live: true,
     summary:
-      "SKU-level demand forecasting with honest evaluation: walk-forward validation across naive seasonal, Prophet, and XGBoost — beating the baseline before claiming anything.",
+      "SKU-level demand forecasting with honest evaluation: a like-for-like walk-forward test of four forecasters, reporting bias next to accuracy — and correcting its own headline claim.",
     tags: ["Prophet", "XGBoost", "pandas", "Docker", "pytest"],
     links: {
       github: "https://github.com/suryalionael/Retail-Demand-Forecasting",
+      demo: "https://retail-forecasting-lionael.vercel.app",
     },
     metrics: [
-      { value: "−74%", label: "MAE vs naive baseline (top SKU)" },
-      { value: "3", label: "models compared per SKU" },
-      { value: "walk-forward", label: "validation — no leakage" },
+      { value: "−30%", label: "WAPE vs seasonal naive, top 20 SKUs" },
+      { value: "61%", label: "of actual demand forecast by XGBoost" },
+      { value: "3,360", label: "SKU-days scored walk-forward" },
     ],
     architecture: {
       nodes: [
@@ -1548,7 +1590,7 @@ export const projects: Project[] = [
           label: "Candidate models",
           tech: "Prophet · XGBoost",
           detail:
-            "Prophet for interpretable trend/seasonality decomposition; XGBoost with engineered lag features. On the top SKU, Prophet cut MAE from 702 to 181 versus the baseline, with XGBoost the strongest overall.",
+            "A 28-day moving average, Prophet with the repo's configuration, and a global direct multi-horizon XGBoost on engineered lag features. XGBoost wins on error; Prophet loses to the plain moving average.",
         },
         {
           id: "eval",
@@ -1574,7 +1616,7 @@ export const projects: Project[] = [
       {
         heading: "Solution",
         body: [
-          "A forecasting system built around a backtesting framework rather than a single model: naive seasonal, Prophet, and XGBoost compete per SKU under walk-forward validation, and the winner is chosen on out-of-sample error, not preference.",
+          "A forecasting system built around a backtesting framework rather than a single model: seasonal naive, a moving average, Prophet, and XGBoost forecast the same 20 SKUs from the same 12 dates for the same 14 days ahead, and are judged on out-of-sample error and bias, not preference.",
         ],
       },
       {
@@ -1586,21 +1628,119 @@ export const projects: Project[] = [
       {
         heading: "Results",
         body: [
-          "On the highest-volume SKU, Prophet reduced MAE from 702 to 181 against the naive seasonal baseline — a 74% reduction — with XGBoost performing best overall across the evaluation suite. Every number comes from walk-forward backtests, reproducible in CI.",
+          "XGBoost cuts error by 30% against seasonal naive (WAPE 1.14 → 0.80) and 18% against the 28-day average, and is best on 18 of 20 SKUs. But it buys that accuracy by under-forecasting: trained to minimise absolute error, it predicts a typical day and skips wholesale spikes, so its forecasts total only 61% of what customers ordered — a planner would feel that as stock-outs.",
+          "An earlier version of the project reported an 87% error cut. Re-running it like for like showed that figure compared the baseline on ten SKUs combined against XGBoost on one SKU, one step ahead. The README, this page, and the live dashboard now carry the corrected number.",
         ],
       },
       {
         heading: "Lessons learned",
         body: [
-          "Forecast accuracy claims are only as good as the validation that produced them. The baseline and the backtest are the product; the model is an implementation detail.",
+          "Forecast accuracy claims are only as good as the validation that produced them — including my own. An error metric alone hides the cost a planner actually pays; bias belongs next to it.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/retail-demand.png",
-        alt: "Retail Demand Forecasting GitHub repository with backtesting framework",
-        caption: "GitHub repository — walk-forward validation with Prophet, XGBoost, and naive seasonal baselines",
+        src: "/projects/dash-retail.png",
+        alt: "Live retail demand forecasting dashboard with forecasts against actual sales and a model scoreboard",
+        caption: "Live dashboard — four forecasters against what sold, with accuracy and bias side by side",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    slug: "youtube-trending",
+    title: "YouTube Trending",
+    category: "Exploratory analysis",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: true,
+    summary:
+      "What trends on YouTube, and where: 2.9M daily trending-list entries across 11 countries, with the popular \"viral title rules\" tested as effect sizes — and none of them holding up.",
+    tags: ["pandas", "DuckDB", "SciPy", "Effect sizes", "Data viz"],
+    links: {
+      github: "https://github.com/suryalionael/youtube-trending-eda",
+      demo: "https://youtube-trending-eda.vercel.app",
+    },
+    metrics: [
+      { value: "488.9K", label: "distinct trending videos, 11 countries" },
+      { value: "89.7%", label: "trend in one country only" },
+      { value: "0 of 5", label: "title and timing rules that help views" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "data",
+          label: "Trending lists",
+          tech: "Kaggle · 11 country CSVs",
+          detail:
+            "Daily trending lists for 11 countries, August 2020 to April 2024 — 2,905,678 list entries. Collection paused after April 2024, so later rows are excluded rather than mixed in.",
+        },
+        {
+          id: "model",
+          label: "Video-level table",
+          tech: "DuckDB · pandas",
+          detail:
+            "Entries collapse to one row per video and country: first and last day on the list, peak views, title traits, and publish time in UTC.",
+        },
+        {
+          id: "overlap",
+          label: "Cross-country overlap",
+          tech: "11 × 11 matrix",
+          detail:
+            "For each country, the share of its trending videos that also trended in every other country — the view that shows trending is local.",
+        },
+        {
+          id: "claims",
+          label: "Claims tested",
+          tech: "Cohen's d on log views",
+          detail:
+            "ALL CAPS, emoji, question marks, long titles, and a weekday \"golden hour\" each compared against videos without the trait, reported as an effect size, not a p-value that a 500K-row sample makes trivially small.",
+        },
+        {
+          id: "web",
+          label: "Live dashboard",
+          tech: "static JSON · SVG",
+          detail:
+            "A build script exports a 13 KB summary; the dashboard renders it with no server and filters by country in the browser.",
+        },
+      ],
+      foundation: ["pytest", "reproducible build script", "Vercel"],
+    },
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Creator advice is full of rules — shout in the title, add an emoji, post on a weekday afternoon. With trending lists from 11 countries, they can be tested instead of repeated.",
+        ],
+      },
+      {
+        heading: "Findings",
+        body: [
+          "Trending is local: 89.7% of trending videos trend in only one country, and just 228 trended in all 11. The exception is the English-speaking trio — 75% of US trending videos also trend in Canada, and the UK shares about half its list with both.",
+          "No title or timing rule helps. ALL CAPS (d = −0.15), question marks (d = −0.20), and titles over 70 characters (d = −0.15) all come with fewer views, and the weekday 14:00–18:00 UTC \"golden hour\" produces more trending videos but 6% fewer views each — it reflects when people upload, not what performs.",
+        ],
+      },
+      {
+        heading: "Engineering decisions",
+        body: [
+          "Effect sizes over significance tests, because at this sample size every difference is \"significant\". Peak views per video rather than per daily entry, so long-trending videos are not counted dozens of times. And an explicit date window, because the dataset resumes in late 2026 after a gap.",
+        ],
+      },
+      {
+        heading: "Lessons learned",
+        body: [
+          "The original write-up reported a real golden-hour effect from a notebook whose outputs were never saved. Re-running it end to end overturned that claim — the README now says so.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-youtube.png",
+        alt: "Live YouTube trending dashboard with a cross-country overlap heat map",
+        caption: "Live dashboard — which countries share a trending list, and how far videos travel",
         width: 1440,
         height: 900,
       },
