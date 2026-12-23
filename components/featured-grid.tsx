@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { featuredProjects, liveLink, type Project } from "@/lib/projects";
+import {
+  featuredProjects,
+  liveLink,
+  tryItProjects,
+  type Project,
+} from "@/lib/projects";
 import { useRole } from "@/components/role-context";
 import { skillMatchesProject, useSkillProof } from "@/components/skill-context";
 
@@ -57,7 +62,48 @@ export function FeaturedGrid() {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+// Free public tools: the same card, with the live link as a button.
+export function TryItGrid() {
+  const { hovered } = useSkillProof();
+  return (
+    <section aria-labelledby="try-it" data-try-it>
+      <h3
+        id="try-it"
+        className="text-2xl font-medium tracking-tight text-paper md:text-3xl"
+      >
+        Try them yourself
+      </h3>
+      <p className="mt-3 max-w-[36rem] text-[15px] leading-relaxed text-neutral-400">
+        Three free public tools. They open in a new tab, and you don&apos;t need
+        an account.
+      </p>
+      <div className="mt-8 grid gap-x-6 gap-y-14 md:grid-cols-3">
+        {tryItProjects.map((project, i) => (
+          <div
+            key={project.slug}
+            data-reveal
+            style={{ "--i": i } as React.CSSProperties}
+            className={`flex transition-opacity duration-500 ${
+              hovered && !skillMatchesProject(hovered, project)
+                ? "opacity-40"
+                : ""
+            }`}
+          >
+            <ProjectCard project={project} tryIt />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  tryIt = false,
+}: {
+  project: Project;
+  tryIt?: boolean;
+}) {
   const image =
     project.thumb === "architecture" ? undefined : project.images?.[0];
   const live = liveLink(project);
@@ -71,7 +117,7 @@ function ProjectCard({ project }: { project: Project }) {
             alt=""
             width={image.width}
             height={image.height}
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes={`(min-width: 768px) ${tryIt ? "33vw" : "50vw"}, 100vw`}
             className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
           />
         ) : (
@@ -119,9 +165,13 @@ function ProjectCard({ project }: { project: Project }) {
             href={live.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="u-link relative z-10 text-neutral-400 transition-colors hover:text-paper"
+            className={
+              tryIt
+                ? "relative z-10 -order-1 rounded-full bg-paper px-5 py-2.5 font-medium text-ink transition-opacity hover:opacity-85"
+                : "u-link relative z-10 text-neutral-400 transition-colors hover:text-paper"
+            }
           >
-            {live.label} <span aria-hidden="true">↗</span>
+            {tryIt ? "Try it" : live.label} <span aria-hidden="true">↗</span>
             <span className="sr-only"> — {project.title}</span>
           </a>
         )}
