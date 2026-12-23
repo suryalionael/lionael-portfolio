@@ -22,6 +22,8 @@ export type Project = {
   year: string;
   live: boolean;
   featured?: boolean;
+  /** Shown in the "Try them yourself" row, with its live link up front. */
+  tryIt?: boolean;
   summary: string;
   tags: string[];
   links: { github?: string; demo?: string; dashboard?: string };
@@ -663,6 +665,309 @@ export const projects: Project[] = [
         src: "/projects/dash-fraudlens.png",
         alt: "Live FraudLens dashboard comparing fraud rates by merchant and the first-transaction rule",
         caption: "Live dashboard — fraud by dimension, models against a one-line rule, and an in-browser scorer",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    slug: "ttc-delay-pulse",
+    title: "TTC Delay Pulse",
+    category: "Transit dashboard",
+    group: "Data Engineering",
+    discipline: "Data Engineering",
+    year: "2026",
+    live: true,
+    tryIt: true,
+    summary:
+      "When does your line, station or bus route run late, and why? Search for your own commute and see its worst hours, common causes and monthly trend, from City of Toronto open data.",
+    tags: ["Python", "DuckDB", "GitHub Actions", "Astro", "pytest"],
+    links: {
+      github: "https://github.com/suryalionael/ttc-delay-pulse",
+      dashboard: "https://ttc-delay-pulse.vercel.app",
+    },
+    metrics: [
+      { value: "171K", label: "TTC incidents since January 2025" },
+      { value: "205", label: "bus routes to look up" },
+      { value: "37%", label: "of bus delay minutes come from diversions" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "source",
+          label: "City open data",
+          tech: "Toronto Open Data",
+          detail:
+            "Subway and bus delay records from the City of Toronto, starting January 2025. The City publishes a new month at a time, so this is a history of delays, not a live tracker.",
+        },
+        {
+          id: "refresh",
+          label: "Daily check",
+          tech: "GitHub Actions",
+          detail:
+            "A scheduled job looks for new data every day. If a file is missing columns or fails a check, nothing is published and the last good version stays online.",
+        },
+        {
+          id: "clean",
+          label: "Clean and summarise",
+          tech: "Python · DuckDB",
+          detail:
+            "Subway stations appear under 1,298 different spellings, which are matched to a reviewed list of 70. Unknown cause codes are labelled unknown, never guessed.",
+        },
+        {
+          id: "odds",
+          label: "Delay odds",
+          tech: "three methods compared",
+          detail:
+            "An overall rate, an hour-and-weekday average and logistic regression were compared on six later months. Neither of the more complex methods was at least 1% better, so the site shows the simple rate.",
+        },
+        {
+          id: "site",
+          label: "Public site",
+          tech: "Astro · Vercel",
+          detail:
+            "Every subway line and station, and 205 bus routes, has its own shareable page built from small data files. There is no server or database to run.",
+        },
+      ],
+      foundation: ["pytest", "GitHub Actions", "designed to cost $0 to run"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A system-wide average says little about your own trip. Riders know their line, their station and their hour, so that is where the site starts.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "My earlier TTC Delay Analysis was a study you read. This is a tool you use: pick a line, station or route and get its own page. It also keeps itself up to date when the City publishes a new month.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "It turns raw incident logs into answers. On Line 1, the roughest hour is Sunday at 8 a.m., when service starts: a delay of 10 minutes or more began in that hour on 30 of 100 Sundays. On buses, diversions are 7% of incidents but 37% of delay minutes.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "The data lists reported incidents, not every trip, so it can't give the chance that your own trip is late. Knowing the hour and weekday didn't improve predictions on later months, so the site shows one figure per line or route instead of a more detailed guess.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-ttc-pulse.png",
+        alt:
+          "TTC Delay Pulse page for Line 1, with a grid of delay counts by weekday and hour",
+        caption: "Live dashboard: Line 1 delays by weekday and hour",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    slug: "student-cost-map-canada",
+    title: "Student Cost Map Canada",
+    category: "Cost calculator",
+    group: "Client Software & Websites",
+    discipline: "Full Stack",
+    year: "2026",
+    live: true,
+    tryIt: true,
+    summary:
+      "Can a student job cover rent and transit in the city you're choosing? Set your hours and home, and compare 15 Canadian student cities. Every figure shows its source and date.",
+    tags: ["TypeScript", "Astro", "Zod", "Vitest", "Azure Functions"],
+    links: {
+      github: "https://github.com/suryalionael/student-cost-map-canada",
+      dashboard: "https://student-cost-map-canada.vercel.app",
+    },
+    metrics: [
+      { value: "15", label: "student cities compared" },
+      { value: "69", label: "figures, each with a source and date" },
+      { value: "$0", label: "to use, no account needed" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "sources",
+          label: "Public sources",
+          tech: "CMHC · provinces · transit agencies",
+          detail:
+            "Average rents, minimum wages and student transit-pass prices, copied from the page that published them.",
+        },
+        {
+          id: "figures",
+          label: "Figures with proof",
+          tech: "CSV · Zod",
+          detail:
+            "Each of the 69 figures carries its source link, where to find it on the page and the date it was collected. A test fails if any of that is missing or more than 400 days old.",
+        },
+        {
+          id: "calculator",
+          label: "Calculator",
+          tech: "TypeScript",
+          detail:
+            "Hours, wage, home and transit become one answer: how much is left, or missing, each month. Estimates are worked out on the spot and labelled, never stored as if they were sourced.",
+        },
+        {
+          id: "map",
+          label: "Map and city table",
+          tech: "inline SVG · Astro",
+          detail:
+            "An illustrated map with a landmark for each city, coloured in by how much of the month your pay covers. The table beside it holds the same numbers and can be sorted.",
+        },
+        {
+          id: "watcher",
+          label: "Source watcher",
+          tech: "Azure Functions",
+          detail:
+            "A scheduled function checks the source pages each week and opens a GitHub issue when one changes, so a person can review the figure.",
+        },
+      ],
+      foundation: [
+        "Vitest",
+        "GitHub Actions CI",
+        "every figure listed on the methodology page",
+      ],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A student choosing a city for school or a co-op can't easily see how far a part-time job will go there. The numbers exist, but they are scattered across housing reports, provincial pages and transit sites, often without a clear date.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I wanted one place that answers the question and shows where each number came from. If a figure has no source and date, it doesn't go in.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "Change the hours, home or term and all 15 cities update together. It's a quick way to compare offers in different cities, and anyone who doubts a number can open its source.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "Pay is shown before tax, CPP and EI, and at minimum wage. Food, phone and tuition aren't included unless you add them as other costs. Half of a two-bedroom is an estimate and is labelled as one.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-student-cost.png",
+        alt:
+          "Student Cost Map calculator set to London, Ontario, beside an illustrated map of 15 Canadian cities",
+        caption:
+          "Live calculator: London at 20 hours a week, beside the map of 15 cities",
+        width: 1440,
+        height: 900,
+      },
+    ],
+  },
+  {
+    slug: "scamcheck-canada",
+    title: "ScamCheck Canada",
+    category: "Fraud ML in the browser",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: true,
+    tryIt: true,
+    summary:
+      "Paste a suspicious text and see how much it looks like a scam, which words raised the score, and what to do next. The model runs in your browser, so the message never leaves your device.",
+    tags: ["Python", "scikit-learn", "TypeScript", "Astro", "Playwright"],
+    links: {
+      github: "https://github.com/suryalionael/scamcheck-canada",
+      demo: "https://scamcheck-canada.vercel.app",
+    },
+    metrics: [
+      { value: "18 / 32", label: "test scams rated High" },
+      { value: "1 / 29", label: "legitimate texts rated High" },
+      { value: "0", label: "messages sent off the device" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "data",
+          label: "Training messages",
+          tech: "UCI SMS · Canadian drafts",
+          detail:
+            "About 5,100 public text messages, plus 300 made-up Canadian ones written with AI help from official descriptions of common scams. Similar messages stay together, so near-copies of a draft can't sit in both training and testing.",
+        },
+        {
+          id: "model",
+          label: "Two models compared",
+          tech: "TF-IDF · Naive Bayes · logistic regression",
+          detail:
+            "Both were held to the same false-alarm limit. Naive Bayes caught more Canadian scams in cross-validation, so it was chosen, then tested once on messages kept aside from the start.",
+        },
+        {
+          id: "export",
+          label: "Export to the browser",
+          tech: "JSON · 56 KB compressed",
+          detail:
+            "The trained model becomes a small file that loads with the page. The browser gives the same score as Python on all 50 comparison messages.",
+        },
+        {
+          id: "signs",
+          label: "Warning signs",
+          tech: "eight fixed checks",
+          detail:
+            "Separate checks catch things words alone miss, such as a link that imitates the CRA. They are shown beside the score and never change it.",
+        },
+        {
+          id: "site",
+          label: "Private by design",
+          tech: "Astro · content security policy",
+          detail:
+            "Nothing pasted is sent or saved. The site tells the browser to block background connections, and an automated test confirms that a check makes no requests.",
+        },
+      ],
+      foundation: [
+        "pytest · Vitest · Playwright",
+        "GitHub Actions CI",
+        "results and misses published",
+      ],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "Students and newcomers are common targets for fake CRA notices, job offers and rental deposits. When a message feels off, they need a quick second look and the right place to report it, without handing a private message to another website.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "FraudLens looks for fraud in transactions. ScamCheck takes the same question to text, with one firm rule: the message stays on the device. That meant a model small enough to run in the browser and simple enough to show which words raised the score.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "The answer arrives with its reasons. The words that raised the score are highlighted, warning signs are listed, and the next steps link to official channels such as the Canadian Anti-Fraud Centre.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "It misses a lot: 14 of the 32 test scams weren't rated High, and the site lists every one. Those tests used made-up messages, and it hasn't been tested on real ones yet. A low score never means a message is safe.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-scamcheck.png",
+        alt:
+          "ScamCheck Canada result showing High risk for a fake CRA refund text, with the suspicious words highlighted",
+        caption: "Live demo: a fake CRA refund text, scored in the browser",
         width: 1440,
         height: 900,
       },
@@ -2137,13 +2442,20 @@ export const featuredProjects = FEATURED_ORDER.map((slug) =>
   projects.find((p) => p.slug === slug && p.featured),
 ).filter((p): p is Project => p !== undefined);
 
-/** Everything outside the featured grid, newest first. */
+/** Free public tools visitors can use right away. */
+export const tryItProjects = projects.filter((p) => p.tryIt);
+
+/** Everything outside the two card grids, newest first. */
 export const archiveProjects = projects
-  .filter((p) => !FEATURED_ORDER.includes(p.slug))
+  .filter((p) => !FEATURED_ORDER.includes(p.slug) && !p.tryIt)
   .sort((a, b) => b.year.localeCompare(a.year));
 
-/** Reading order for prev/next navigation: featured first, then archive. */
-export const orderedProjects = [...featuredProjects, ...archiveProjects];
+/** Reading order for prev/next navigation: cards first, then archive. */
+export const orderedProjects = [
+  ...featuredProjects,
+  ...tryItProjects,
+  ...archiveProjects,
+];
 
 export function adjacentProjects(slug: string): {
   prev: Project | null;
