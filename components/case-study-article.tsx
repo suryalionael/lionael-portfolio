@@ -8,6 +8,7 @@ import { BackLink } from "@/components/back-link";
 // Scroll reveals come from the ambient layer's [data-reveal] handling.
 export function CaseStudyArticle({ project }: { project: Project }) {
   const live = liveLink(project);
+  const code = project.showCode ? project.links.github : undefined;
   return (
     <article className="mx-auto max-w-[760px] px-6 pt-28 pb-16 md:pt-36">
       <BackLink />
@@ -29,16 +30,28 @@ export function CaseStudyArticle({ project }: { project: Project }) {
           {project.summary}
         </p>
 
-        {live && (
+        {(live || code) && (
           <div className="mt-8 flex items-center gap-8">
-            <a
-              href={live.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="u-link text-base font-medium text-paper"
-            >
-              {live.label === "Dashboard" ? "Live dashboard" : "Live demo"} ↗
-            </a>
+            {live && (
+              <a
+                href={live.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="u-link text-base font-medium text-paper"
+              >
+                {live.label === "Dashboard" ? "Live dashboard" : "Live demo"} ↗
+              </a>
+            )}
+            {code && (
+              <a
+                href={code}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="u-link text-base font-medium text-paper"
+              >
+                View code on GitHub ↗
+              </a>
+            )}
           </div>
         )}
       </header>
