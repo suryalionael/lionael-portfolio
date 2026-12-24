@@ -29,6 +29,8 @@ export type Project = {
   summary: string;
   tags: string[];
   links: { github?: string; demo?: string; dashboard?: string };
+  /** Show the GitHub link on the case study. Off by default. */
+  showCode?: boolean;
   metrics: { value: string; label: string }[];
   architecture: { nodes: ArchNode[]; foundation: string[] };
   sections: { heading: string; body: string[] }[];
@@ -989,6 +991,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/suryalionael/email-ab-test-case-study",
     },
+    showCode: true,
     metrics: [
       { value: "64,000", label: "customers, randomised to three arms" },
       { value: "+0.68 pts", label: "conversion lift, 95% interval 0.50 to 0.86" },
