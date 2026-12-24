@@ -125,14 +125,17 @@ export function CaseStudyArticle({ project }: { project: Project }) {
               }`}
             >
               {project.images.map((image) => (
-                <figure key={image.src}>
+                <figure
+                  key={image.src}
+                  className={image.wide ? "sm:col-span-2" : undefined}
+                >
                   <div className="overflow-hidden rounded-xl border border-white/[0.08]">
                     <Image
                       src={image.src}
                       alt={image.alt}
                       width={image.width}
                       height={image.height}
-                      sizes="(min-width: 640px) 350px, 100vw"
+                      sizes={`(min-width: 640px) ${image.wide ? "712px" : "350px"}, 100vw`}
                       className="w-full"
                     />
                   </div>

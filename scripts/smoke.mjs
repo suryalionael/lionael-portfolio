@@ -27,6 +27,10 @@ const checks = [
     path: `/work/${slug}`,
     selectors: ["h1", "article", `article a[href='${url}']`],
   })),
+  {
+    path: "/work/email-ab-test",
+    selectors: ["h1", "article", "article img[alt^='Power BI page']:visible"],
+  },
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
   { path: "/work/aspen-os", selectors: ["h1", "article", "nav"] },
 ];

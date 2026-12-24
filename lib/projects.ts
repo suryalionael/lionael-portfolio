@@ -11,6 +11,8 @@ export type ProjectImage = {
   caption: string;
   width: number;
   height: number;
+  /** Fill the row on larger screens, for dashboards with small text. */
+  wide?: boolean;
 };
 
 export type Project = {
@@ -970,6 +972,114 @@ export const projects: Project[] = [
         caption: "Live demo: a fake CRA refund text, scored in the browser",
         width: 1440,
         height: 900,
+      },
+    ],
+  },
+  {
+    slug: "email-ab-test",
+    title: "Email A/B Test",
+    category: "Experiment analysis",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: false,
+    summary:
+      "Which email should a retailer send, and should everyone get the same one? A real randomised test on 64,000 customers, taken from business question to a one-page decision.",
+    tags: ["SQL", "Python", "Power BI", "DuckDB", "SciPy", "pytest"],
+    links: {},
+    metrics: [
+      { value: "64,000", label: "customers, randomised to three arms" },
+      { value: "+0.68 pts", label: "conversion lift, 95% interval 0.50 to 0.86" },
+      { value: "+$0.77", label: "revenue per customer against no email" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "source",
+          label: "Public experiment",
+          tech: "Hillstrom · 2008",
+          detail:
+            "A real retail test: a Men's email, a Women's email or no email, with visits, purchases and spend for two weeks. The download is verified by checksum.",
+        },
+        {
+          id: "plan",
+          label: "Plan before results",
+          tech: "metrics · decision rule",
+          detail:
+            "The metrics, tests, segments and decision rule were written down before any outcome was queried. The dataset is well known, so this limits my own choices rather than being a blind preregistration.",
+        },
+        {
+          id: "metrics",
+          label: "Metric layer",
+          tech: "DuckDB SQL",
+          detail:
+            "Conversion is the primary metric. Revenue per customer is the guardrail. Conversion per visitor and average order value are counter-metrics. Eight quality checks must pass first.",
+        },
+        {
+          id: "stats",
+          label: "Tests and intervals",
+          tech: "Python · SciPy",
+          detail:
+            "Power analysis, a sample-ratio check, two-proportion tests with Newcombe intervals, a bootstrap for skewed spend, and Holm correction across three comparisons and 18 segment tests.",
+        },
+        {
+          id: "report",
+          label: "Decision page",
+          tech: "Power BI · DAX",
+          detail:
+            "One page with 21 DAX measures. The confidence intervals are calculated in DAX, so they update with every filter.",
+        },
+      ],
+      foundation: [
+        "pytest, checked against statsmodels",
+        "every number in the memo is generated",
+        "one-page decision memo",
+      ],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A retailer can send its recent customers a Men's email, a Women's email or nothing. The wrong choice costs sales, and slicing the results until something looks good leads to targeting rules that don't hold up.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I wanted to work through a full experiment the way a product analyst would: write the question and the decision rule first, then look at the results, then recommend something specific.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "The answer is to send the Men's email to everyone and keep a 10% holdout. It raised conversion from 0.57% to 1.25% and beat the Women's email too. That is about 68 more orders and $7,700 more revenue per 10,000 customers emailed, before margin and send cost.",
+          "The tempting next step was to send Women's emails to past Women's buyers. That pattern had p = 0.019 on its own but 0.31 after correcting for 18 segment tests, so the memo sizes a follow-up test instead of recommending it.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "There is no Simpson's paradox here, because customers were assigned at random. The second chart shows how sending the Women's email mostly to lapsed customers could have made a winning email look like a loser; that customer mix is hypothetical.",
+          "The data is one send from 2008. Unsubscribes, margin and send cost were not recorded, and two weeks is too short to tell new purchases from ones that were only pulled forward.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-email-ab-test.png",
+        alt: "Power BI page for the email test, with filters, conversion lift cards, bar charts by arm and customer segment, and a metric scorecard",
+        caption: "Power BI decision page: every number recalculates with the filters",
+        width: 1456,
+        height: 810,
+        wide: true,
+      },
+      {
+        src: "/projects/email-ab-test-simpson.png",
+        alt: "Bar chart: the Women's email beats no email among both recent and lapsed buyers, but loses when combined under a hypothetical uneven customer mix",
+        caption: "How targeting could have hidden a winning email (hypothetical customer mix)",
+        width: 1274,
+        height: 875,
+        wide: true,
       },
     ],
   },
