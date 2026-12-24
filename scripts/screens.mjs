@@ -13,7 +13,7 @@ const widths = [360, 390, 768, 1024, 1440];
 const pages = [
   { path: "/", name: "home" },
   { path: "/resume", name: "resume" },
-  { path: "/work/aspen-os", name: "work-aspen-os", optional: true },
+  { path: "/work/teamwell", name: "work-teamwell", optional: true },
 ];
 
 await mkdir(".screens", { recursive: true });

@@ -375,27 +375,23 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "aspen-os",
-    title: "Aspen OS",
-    // The only public screen is sign-in; the app itself is behind auth.
-    thumb: "architecture",
-    category: "Internal software",
+    slug: "teamwell",
+    title: "Teamwell",
+    category: "Team software",
     group: "Featured Systems",
     discipline: "Full Stack",
     year: "2026",
     live: true,
     featured: true,
     summary:
-      "A small team's work lived in spreadsheets, chat and memory. Aspen OS gives QuickRN one place for it all, simple enough that non-technical colleagues made it their daily tool.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Playwright", "Vercel"],
-    links: {
-      github: "https://github.com/suryalionael/aspen-os",
-      demo: "https://aspen-os.vercel.app",
-    },
+      "A small team's work ends up split across a chat app, a board and a calendar. Teamwell keeps messages, tasks, files and meetings in one place, simple enough for people who aren't technical, and it runs on free plans.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Playwright", "MCP", "Vercel"],
+    // The code is private and accounts are by invitation.
+    links: { demo: "https://teamwell-app.vercel.app" },
     metrics: [
-      { value: "in production", label: "daily use at QuickRN" },
-      { value: "42", label: "versioned SQL migrations" },
-      { value: "32", label: "Playwright end-to-end specs" },
+      { value: "78", label: "browser tests on every change" },
+      { value: "52", label: "versioned SQL migrations" },
+      { value: "$0", label: "a month to run" },
     ],
     architecture: {
       nodes: [
@@ -404,64 +400,93 @@ export const projects: Project[] = [
           label: "Next.js app",
           tech: "App Router · TypeScript",
           detail:
-            "Server-first React with the App Router: shadcn/ui components over Tailwind, client interactivity only where the kanban and editors need it.",
+            "Chat, boards, calendar and notes in one app that installs on a phone. Messages appear right away, and anything written offline is sent once when the connection returns.",
         },
         {
           id: "data",
           label: "Supabase",
-          tech: "Postgres · auth",
+          tech: "Postgres · row-level security · Realtime",
           detail:
-            "Postgres with SQL migrations under version control, plus Supabase auth — a real relational schema for projects, tasks, and documents rather than a document soup.",
+            "The database itself decides who can read what, so a mistake in the interface can't show one team's messages to another. Those rules have their own tests.",
         },
         {
-          id: "workflows",
-          label: "Project workflows",
-          tech: "kanban · tasks · docs",
+          id: "delivery",
+          label: "Delivery queue",
+          tech: "pg_cron · web push · email",
           detail:
-            "Kanban boards, task tracking, and documentation live in one tool with one source of truth — replacing the spreadsheet-and-chat sprawl the team had before.",
+            "Mentions, assignments and due dates become phone or desktop notifications, with email as the backup and reminders in each person's time zone. The queue lives in Postgres, so a failed send is tried again instead of lost.",
         },
         {
-          id: "deploy",
-          label: "Deployment",
-          tech: "Vercel",
+          id: "connections",
+          label: "Connections",
+          tech: "Google Calendar API · MCP · OAuth",
           detail:
-            "Continuously deployed on Vercel; the sprint planning that drives development is documented in the repo itself.",
+            "Meetings are copied to each person's own Google Calendar. An MCP server lets someone ask Claude to read or update their work, with only their own access and no way to delete anything.",
+        },
+        {
+          id: "ship",
+          label: "Release and recovery",
+          tech: "GitHub Actions · Vercel",
+          detail:
+            "Every change passes the full checks before it reaches the live site. Encrypted backups run nightly, and restoring one is tested automatically.",
         },
       ],
       foundation: [
         "TypeScript strict",
-        "SQL migrations in version control",
-        "built for and with the team using it",
+        "access rules tested in the database",
+        "tested with five people chatting at once",
       ],
     },
     sections: [
       {
         heading: "Why it matters",
         body: [
-          "QuickRN is a nursing-education company, and its project coordination was split across spreadsheets, chats and individual memory. That is normal for a small team, but it means the answer to \"where does this stand?\" depends on who you ask.",
+          "Small teams rarely lack tools. They have too many: a decision in one app, the task in another, the date in a third. The answer to \"where does this stand?\" then depends on who you ask.",
         ],
       },
       {
         heading: "Why I built it",
         body: [
-          "The team needed one place for tasks, boards and documentation, and the bar I set was the simplest tool the team would enjoy using. That cut more features than it added. I worked from requirements with non-technical colleagues and kept maintaining it after launch, because adoption is the real test.",
+          "Teamwell grew out of an internal work platform I built for a nursing-education company, where the staff use it daily. Watching people with other jobs to do adopt it showed me what a small team needs, and what it was still missing: a place to talk.",
+          "So I made it general. Any small team can use it, each area of work has its chat and its board side by side, and the text is large enough to read without effort. It also had to cost nothing to run, which shaped most of the technical choices.",
         ],
       },
       {
         heading: "The value",
         body: [
-          "It is the team's daily hub, which is the result that matters most: people with other jobs to do chose it over their old habits.",
-          "It also shaped how I work on performance. When the app felt slow, profiling showed that JavaScript parse and execute time, not React re-renders, was the bottleneck, and several claims in an earlier performance write-up did not survive measurement. I would rather fix the measured problem than the plausible one.",
+          "One screen answers the questions people ask each morning: what is mine, what is new, and what is everyone doing this week.",
+          "The less visible part is reliability. Reconnecting doesn't lose or repeat a message, a slow Google never holds up saving a meeting, and a broken job reports itself. Those are the details nobody notices until they fail.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/aspen-os.png",
-        alt: "Aspen OS application showing the project dashboard",
-        caption: "Live application — internal project operating system in daily use at QuickRN",
-        width: 1440,
-        height: 1000,
+        src: "/projects/teamwell-home.png",
+        alt: "Teamwell home page with one person's tasks, their due dates and new messages",
+        caption: "Teamwell with sample data: home, chat, board and calendar",
+        width: 2016,
+        height: 1400,
+      },
+      {
+        src: "/projects/teamwell-chat.png",
+        alt: "Teamwell chat channel with messages from five teammates and emoji reactions",
+        caption: "Each area has its own chat",
+        width: 2016,
+        height: 1400,
+      },
+      {
+        src: "/projects/teamwell-board.png",
+        alt: "Teamwell board with To do, Doing, Review and Done columns",
+        caption: "The same area's board",
+        width: 2016,
+        height: 1400,
+      },
+      {
+        src: "/projects/teamwell-calendar.png",
+        alt: "Teamwell calendar for a month with meetings and task due dates",
+        caption: "Meetings and due dates together",
+        width: 2016,
+        height: 1400,
       },
     ],
   },
@@ -2547,7 +2572,7 @@ export const projects: Project[] = [
 // The four strongest systems lead the Work section; everything else
 // lives in the archive table.
 const FEATURED_ORDER = [
-  "aspen-os",
+  "teamwell",
   "streaming-clickstream-pipeline",
   "fraudlens",
   "nutrition-priority-index",

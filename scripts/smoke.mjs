@@ -37,7 +37,7 @@ const checks = [
     ],
   },
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
-  { path: "/work/aspen-os", selectors: ["h1", "article", "nav"] },
+  { path: "/work/teamwell", selectors: ["h1", "article", "nav"] },
 ];
 
 const browser = await chromium.launch();

@@ -41,7 +41,7 @@ the site itself is held to the same standard as the systems it documents.
 ## Quality gates
 
 - CI (GitHub Actions): typecheck, lint, build, Playwright smoke test, and
-  Lighthouse CI with ≥ 0.95 budgets (mobile) on `/` and `/work/aspen-os`
+  Lighthouse CI with ≥ 0.95 budgets (mobile) on `/` and `/work/teamwell`
 - `node scripts/screens.mjs` — full-page screenshots of every key page at
   360/390/768/1024/1440 into `.screens/`
 - WCAG AA: keyboard everywhere, visible focus, AA contrast, correct
