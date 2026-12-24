@@ -14,7 +14,7 @@ const LIGHTHOUSE = "lighthouse@13.6.0";
 const BUDGET = 0.95;
 const RUNS = 3;
 const base = process.argv[2] ?? "http://localhost:3000";
-const pages = ["/", "/work/aspen-os"];
+const pages = ["/", "/work/teamwell"];
 const categories = ["performance", "accessibility", "best-practices", "seo"];
 
 // One uncounted pass per page first: a cold Next image optimizer on a

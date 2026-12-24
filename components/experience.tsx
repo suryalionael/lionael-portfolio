@@ -23,7 +23,7 @@ const roles = [
     place: "Remote",
     role: "Software Developer",
     points: [
-      "Develop Aspen OS independently, a Next.js and Supabase platform that staff use daily, built across 131 commits and 40+ migrations.",
+      "Develop an internal work platform independently, built with Next.js and Supabase and used by staff daily, across 131 commits and 40+ migrations.",
       "Redesigned its AI assistant with an intent classifier that answers the 10 most common questions in 1–2 SQL queries without an LLM call, while grounding the rest in pgvector retrieval. Verified through 25 unit tests and Playwright E2E tests.",
     ],
     stack: [],
@@ -61,7 +61,7 @@ const roles = [
     summary:
       "QuickRN is a nursing-education company. I started on exam-prep content data and website support, then moved into building the team's software.",
     points: [
-      "Built Aspen OS solo — the tasks, kanban, and documentation platform the team uses daily — with Supabase row-level security, versioned migrations, and Playwright end-to-end tests.",
+      "Built the team's internal work platform solo — tasks, kanban, and documentation, used daily — with Supabase row-level security, versioned migrations, and Playwright end-to-end tests.",
       "Delivered three production websites from concept to deployment, turning non-technical stakeholders' needs into requirements and maintaining each site after launch.",
       "Maintain WordPress content, troubleshoot website and online-course access issues, and document each fix for customer inquiries.",
     ],
