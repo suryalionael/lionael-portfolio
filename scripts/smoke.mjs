@@ -29,7 +29,12 @@ const checks = [
   })),
   {
     path: "/work/email-ab-test",
-    selectors: ["h1", "article", "article img[alt^='Power BI page']:visible"],
+    selectors: [
+      "h1",
+      "article",
+      "article img[alt^='Power BI page']:visible",
+      "article a[href='https://github.com/suryalionael/email-ab-test-case-study']",
+    ],
   },
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
   { path: "/work/aspen-os", selectors: ["h1", "article", "nav"] },
