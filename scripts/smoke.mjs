@@ -38,6 +38,7 @@ const checks = [
   },
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
   { path: "/work/teamwell", selectors: ["h1", "article", "nav"] },
+  { path: "/work/receipts", selectors: ["h1", "article", "article img[alt^='Receipts page']:visible"] },
 ];
 
 const browser = await chromium.launch();

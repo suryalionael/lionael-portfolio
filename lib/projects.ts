@@ -1003,6 +1003,106 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "receipts",
+    title: "Receipts",
+    category: "AI search with citations",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: false,
+    summary:
+      "Ask RBC and TD the same question and compare their answers side by side. Each answer shows the passage it came from in the bank's 2026 annual report, and says so when it finds no support.",
+    tags: ["Python", "RAG", "PostgreSQL", "pgvector", "FastAPI", "Next.js", "Azure"],
+    links: {},
+    metrics: [
+      { value: "14 of 20", label: "AI-written test questions right, earlier version" },
+      { value: "5 of 5", label: "unanswerable test questions refused" },
+      { value: "420", label: "report pages searched" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "reports",
+          label: "Bank reports",
+          tech: "SEC filings · checksums",
+          detail:
+            "The 2026 annual reports of RBC and TD, taken from their official SEC filings. Each source is recorded with its address, date and checksum. The site shows short passages and links to the filing.",
+        },
+        {
+          id: "index",
+          label: "Search index",
+          tech: "Postgres · pgvector",
+          detail:
+            "Pages are split into short passages and labelled with their chapter, so a sentence about one division isn't mistaken for the whole bank. An open-source model turns each passage into numbers that can be compared by meaning.",
+        },
+        {
+          id: "retrieve",
+          label: "Page finder",
+          tech: "meaning + keywords",
+          detail:
+            "A small model call picks the likely chapters and the report's own wording. Results by meaning and by keyword are then combined, and the eight best pages are read in full, because short passages often cut tables in half.",
+        },
+        {
+          id: "answer",
+          label: "Checked answer",
+          tech: "Azure · GPT-4.1 mini",
+          detail:
+            "The model must quote the report for each answer. Code checks that every quote appears word for word on the page. If the check fails twice, the visitor sees that the report doesn't say.",
+        },
+        {
+          id: "site",
+          label: "Side-by-side page",
+          tech: "FastAPI · Next.js",
+          detail:
+            "Both answers appear next to each other with the quoted words highlighted. Limits per visitor and per day cap what the model can cost.",
+        },
+      ],
+      foundation: [
+        "132 passing tests",
+        "separate practice and test questions",
+        "every design decision written down",
+      ],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "Bank annual reports run to hundreds of pages, and each bank words things its own way. AI tools can answer questions about them quickly, but a confident wrong figure is worse than none. The reader needs to see where an answer came from.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "Many AI search projects stop at a chatbot that seems to work. I wanted one that shows its evidence, refuses when it has none, and reports how often it is wrong.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "One question gives two answers that can be compared and checked in seconds. On the first test only 6 of 20 answers were right. Adding keyword search and giving the model more to read raised that to 14 of 20, with all 5 unanswerable questions refused.",
+          "The next problem was real quotes about the wrong thing, such as one division's profit given as the whole bank's. Chapter labels and full pages fixed most of those on practice questions: 13 of 14 right, up from 5.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "Claude, an AI, wrote and scored the test questions, and no person has checked them. With 20 questions, the true rate could be much higher or lower. The newest version has only been measured on practice questions it was tuned on, not on the test set.",
+          "It still makes mistakes. Asked what RBC spent on technology, it often gives equipment costs instead of saying the report has no total. The app runs locally, and putting it online is in progress. The code is private for now.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/receipts.png",
+        alt: "Receipts page showing RBC and TD answers side by side for the CET1 ratio, each with a highlighted row from its annual report",
+        caption: "One question, two banks, with the source of each answer highlighted",
+        width: 1440,
+        height: 1200,
+        wide: true,
+      },
+    ],
+  },
+  {
     slug: "email-ab-test",
     title: "Email A/B Test",
     category: "Experiment analysis",
