@@ -1009,11 +1009,11 @@ export const projects: Project[] = [
     group: "Machine Learning & Data Science",
     discipline: "Data Science & ML",
     year: "2026",
-    live: false,
+    live: true,
     summary:
       "Ask RBC and TD the same question and compare their answers side by side. Each answer shows the passage it came from in the bank's 2026 annual report, and says so when it finds no support.",
     tags: ["Python", "RAG", "PostgreSQL", "pgvector", "FastAPI", "Next.js", "Azure"],
-    links: {},
+    links: { demo: "https://receipts-lionael.vercel.app" },
     metrics: [
       { value: "14 of 20", label: "AI-written test questions right, earlier version" },
       { value: "5 of 5", label: "unanswerable test questions refused" },
@@ -1087,7 +1087,7 @@ export const projects: Project[] = [
         heading: "Worth knowing",
         body: [
           "Claude, an AI, wrote and scored the test questions, and no person has checked them. With 20 questions, the true rate could be much higher or lower. The newest version has only been measured on practice questions it was tuned on, not on the test set.",
-          "It still makes mistakes. Asked what RBC spent on technology, it often gives equipment costs instead of saying the report has no total. The app runs locally, and putting it online is in progress. The code is private for now.",
+          "It still makes mistakes. Asked what RBC spent on technology, it often gives equipment costs instead of saying the report has no total. New answers are capped each day to control cost, and the example questions always work. The code is private for now.",
         ],
       },
     ],

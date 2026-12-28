@@ -38,7 +38,7 @@ const checks = [
   },
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
   { path: "/work/teamwell", selectors: ["h1", "article", "nav"] },
-  { path: "/work/receipts", selectors: ["h1", "article", "article img[alt^='Receipts page']:visible"] },
+  { path: "/work/receipts", selectors: ["h1", "article", "article img[alt^='Receipts page']:visible", "article a[href='https://receipts-lionael.vercel.app']"] },
 ];
 
 const browser = await chromium.launch();
