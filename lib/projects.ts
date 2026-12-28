@@ -1015,7 +1015,7 @@ export const projects: Project[] = [
     tags: ["Python", "RAG", "PostgreSQL", "pgvector", "FastAPI", "Next.js", "Azure"],
     links: { demo: "https://receipts-lionael.vercel.app" },
     metrics: [
-      { value: "14 of 20", label: "AI-written test questions right, earlier version" },
+      { value: "19 of 20", label: "AI-written test questions right" },
       { value: "5 of 5", label: "unanswerable test questions refused" },
       { value: "420", label: "report pages searched" },
     ],
@@ -1080,13 +1080,13 @@ export const projects: Project[] = [
         heading: "The value",
         body: [
           "One question gives two answers that can be compared and checked in seconds. On the first test only 6 of 20 answers were right. Adding keyword search and giving the model more to read raised that to 14 of 20, with all 5 unanswerable questions refused.",
-          "The next problem was real quotes about the wrong thing, such as one division's profit given as the whole bank's. Chapter labels and full pages fixed most of those on practice questions: 13 of 14 right, up from 5.",
+          "The next problem was real quotes about the wrong thing, such as one division's profit given as the whole bank's. Chapter labels and full pages fixed most of those, and the live version got 19 of 20 right.",
         ],
       },
       {
         heading: "Worth knowing",
         body: [
-          "Claude, an AI, wrote and scored the test questions, and no person has checked them. With 20 questions, the true rate could be much higher or lower. The newest version has only been measured on practice questions it was tuned on, not on the test set.",
+          "Claude, an AI, wrote and scored the test questions, and no person has checked them. It had also read earlier test answers before making the last fixes, so 19 of 20 is probably too high. With only 20 questions, the true rate could be well below that.",
           "It still makes mistakes. Asked what RBC spent on technology, it often gives equipment costs instead of saying the report has no total. New answers are capped each day to control cost, and the example questions always work. The code is private for now.",
         ],
       },
