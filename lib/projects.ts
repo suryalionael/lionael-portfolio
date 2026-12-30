@@ -798,6 +798,105 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "f1-race-replay",
+    title: "F1 Race Replay",
+    category: "Streaming and race analytics",
+    group: "Data Engineering",
+    discipline: "Data Engineering",
+    year: "2026",
+    live: true,
+    summary:
+      "A final result hides how the race was won. Replay eight 2026 Grands Prix lap by lap: who led when, why the order changed, and whose tyre strategy worked.",
+    tags: ["Kafka", "Spark", "Delta Lake", "DuckDB", "FastAPI", "React"],
+    links: {
+      dashboard: "https://f1-replay-lionael.vercel.app",
+    },
+    metrics: [
+      { value: "8", label: "2026 races to replay lap by lap" },
+      { value: "96–100%", label: "of car positions match a separate feed, by race" },
+      { value: "193", label: "automated tests" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "source",
+          label: "Race data",
+          tech: "OpenF1 API",
+          detail:
+            "Laps, pit stops, tyres, gaps and race control messages. The same source feeds both the streaming pipeline and the public replay.",
+        },
+        {
+          id: "stream",
+          label: "Streaming",
+          tech: "Kafka · Spark · Delta Lake",
+          detail:
+            "Events are delivered at least once, so repeats are expected. Each event's id is a hash of its content, and the silver layer keeps only the latest version of each record.",
+        },
+        {
+          id: "sql",
+          label: "One set of SQL",
+          tech: "Spark SQL · DuckDB",
+          detail:
+            "Spark runs the queries in the pipeline and DuckDB runs the same files to build the replay. A test checks that both engines produce the same tables.",
+        },
+        {
+          id: "checks",
+          label: "Race checks",
+          tech: "build stops on a mismatch",
+          detail:
+            "A race is not published if its final gaps disagree with the official result, if a lap doesn't start where the last one ended, or if a pit stop lands on the wrong lap.",
+        },
+        {
+          id: "replay",
+          label: "Public replay",
+          tech: "React · Vercel",
+          detail:
+            "One lap slider drives the running order, gaps, tyres and stops. Any two drivers can be compared, and every view has its own link. It reads static files, so there is no server to run.",
+        },
+      ],
+      foundation: ["pytest · Playwright", "GitHub Actions CI", "live mode through FastAPI"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A driver who climbs from 19th to first did not simply overtake 18 cars. Some places come from the start, some from pit stops, some from cars that stopped. Without separating them, strategy and pace look the same.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I wanted a streaming project whose output anyone can open and question. Running the whole stack for visitors would be fragile, so the pipeline's own SQL also builds small files for a public replay.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "Every place gained or lost has a cause, and for every finisher the causes add up exactly to the final result. At Monza, Kimi Antonelli won from 19th: 5 places on lap 1, 4 at a restart, 12 on track and 1 from a car stopping, less 4 through pit stops.",
+          "Checking against the source also caught a real error. Corrupt lap times had blamed one driver's drop at Zandvoort on a red flag when it was a drive-through penalty. The build now rejects that kind of mistake.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "The public site replays finished races. It is not live. The pipeline's parts are tested separately, but the full Docker stack has not been run end to end since its last rewrite, and I make no latency claim.",
+          "Race data is from OpenF1 under CC BY-NC-SA 4.0. This is an unofficial project, not associated with Formula 1.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-f1.png",
+        alt:
+          "F1 race replay at lap 50 of the 2026 Italian Grand Prix, with a position chart and the running order",
+        caption: "Live replay: lap 50 at Monza, where Antonelli takes the lead. Data: OpenF1, CC BY-NC-SA 4.0",
+        width: 1440,
+        height: 900,
+        wide: true,
+      },
+    ],
+  },
+  {
     slug: "student-cost-map-canada",
     title: "Student Cost Map Canada",
     category: "Cost calculator",
