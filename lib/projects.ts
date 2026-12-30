@@ -2065,7 +2065,7 @@ export const projects: Project[] = [
       {
         heading: "Worth knowing",
         body: [
-          "The savings and ROI are simulated. The standalone source repository is private; the full write-up is documented in the portfolio monorepo.",
+          "The savings and ROI are simulated. I later rebuilt the model with a stricter evaluation as Churn Model Check, so its figures differ from the ones here.",
         ],
       },
     ],
@@ -2083,6 +2083,104 @@ export const projects: Project[] = [
         caption: "GitHub repository — end-to-end churn prediction system with XGBoost and SHAP",
         width: 1440,
         height: 900,
+      },
+    ],
+  },
+  {
+    slug: "churn-model-check",
+    title: "Churn Model Check",
+    category: "Model evaluation",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: true,
+    summary:
+      "A good score doesn't tell you when a model is wrong. I rebuilt my churn model around one question, can you trust it, and published where the answer is no.",
+    tags: ["scikit-learn", "calibration", "nested CV", "FastAPI", "JavaScript"],
+    links: {
+      dashboard: "https://churn-model-lionael.vercel.app",
+    },
+    metrics: [
+      { value: "26.7%", label: "predicted to leave; 26.5% did" },
+      { value: "0.842", label: "ROC-AUC on 1,409 test customers" },
+      { value: "42 of 45", label: "contract leavers missed, its main weakness" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "data",
+          label: "Data",
+          tech: "IBM Telco sample",
+          detail:
+            "7,043 customers of a fictional telecom company. A script downloads the file, verifies its checksum and rejects impossible values. 1,409 customers are held out for testing.",
+        },
+        {
+          id: "compare",
+          label: "Model comparison",
+          tech: "4 models · nested CV",
+          detail:
+            "Logistic regression, random forest, LightGBM and XGBoost go through the same nested cross-validation, with tuning kept inside each fold. The gaps between them are small.",
+        },
+        {
+          id: "calibrate",
+          label: "Calibration",
+          tech: "no class weights",
+          detail:
+            "Weighting leavers more heavily pushed the average prediction to 41.6% when 26.5% left. Dropping the weights fixed it, with no correction step needed.",
+        },
+        {
+          id: "explain",
+          label: "Reasons",
+          tech: "exact contributions",
+          detail:
+            "Each score splits exactly into what every answer added. The monthly bill is left out: the services a customer has explain 99.9% of it, so the data can't show a price effect.",
+        },
+        {
+          id: "dashboard",
+          label: "Public dashboard",
+          tech: "static page · Vercel",
+          detail:
+            "Move the cut-off to see who is found, missed or wrongly flagged. Open a customer and change their answers. The model runs in the browser, and tests check its scores match Python's.",
+        },
+      ],
+      foundation: ["pytest · Node tests", "GitHub Actions CI", "FastAPI service"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A retention team acts on probabilities. If a model says 40% and the truth is 20%, the budget goes to the wrong people, and a ranking score like ROC-AUC won't reveal it.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "My earlier Customer Churn Prediction project went from a model to a campaign decision. This one goes back and checks the model itself: whether its probabilities come true, who it fails, and what it can't answer.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "Its probabilities hold up. At the default 40% cut-off it finds 246 of 374 leavers and raises 175 false alarms. It also shows a clear blind spot: of 45 customers who left a one- or two-year contract, it missed 42.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "I chose logistic regression over the model my own selection rule picked, a random forest, after seeing the scores. Tuned XGBoost was slightly more accurate still. I gave that up for scores that split exactly into reasons.",
+          "The test set isn't fresh: it includes customers used to test the earlier version, and it was scored more than once. The default cut-off rests on assumed campaign costs.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-churn-check.png",
+        alt:
+          "Churn model check dashboard, with predicted churn plotted against actual churn close to the diagonal",
+        caption: "Live dashboard: predicted against actual churn on 1,409 test customers",
+        width: 1440,
+        height: 900,
+        wide: true,
       },
     ],
   },
