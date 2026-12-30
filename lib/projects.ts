@@ -1423,7 +1423,7 @@ export const projects: Project[] = [
         wide: true,
       },
       {
-        src: "/projects/beyond-gdp-gap.png",
+        src: "/projects/beyond-gdp-country-gaps.png",
         alt: "Ranked bar chart of observed minus predicted Life Ladder scores for the 15 highest and 15 lowest countries",
         caption: "The gap between reported and predicted Life Ladder, 2019",
         width: 2700,
