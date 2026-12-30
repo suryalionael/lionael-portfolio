@@ -1319,18 +1319,19 @@ export const projects: Project[] = [
     group: "Research & Simulation",
     discipline: "Research & Simulation",
     year: "2026",
-    live: false,
+    live: true,
     summary:
       "Does money still buy happiness once health, jobs and connectivity are controlled for? An independent answer with every limit stated, after finding that the usual data makes the question circular.",
-    tags: ["R", "tidyverse", "regression", "ggplot2", "testthat", "renv"],
+    tags: ["R", "tidyverse", "regression", "testthat", "renv", "JavaScript"],
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/case-studies/beyond-gdp",
+      dashboard: "https://beyond-gdp-lionael.vercel.app",
     },
     metrics: [
-      { value: "0.462", label: "GDP coefficient (95% CI 0.21–0.71)" },
+      { value: "+0.32", label: "Life Ladder points per doubling of GDP (95% CI 0.15–0.49)" },
       { value: "144", label: "countries in the primary sample" },
-      { value: "0.409–0.497", label: "coefficient range across sensitivity checks" },
+      { value: "6", label: "countries outside the model's 95% range" },
     ],
     architecture: {
       nodes: [
@@ -1369,10 +1370,17 @@ export const projects: Project[] = [
           detail:
             "The GDP coefficient stayed in a 0.409–0.497 range across five pre-specified checks and an independent 2019–2024 pooled panel with country-clustered SEs (146 countries, 809 country-year observations). The panel is a robustness check, not causal panel evidence.",
         },
+        {
+          id: "dashboard",
+          label: "Public dashboard",
+          tech: "static page · Vercel",
+          detail:
+            "Filter by year and region, pin countries, and try your own inputs. Predictions are recomputed in the browser, and a test checks them against R for all 809 country-years.",
+        },
       ],
       foundation: [
-        "8-stage R pipeline, 01_ingestion → 08_findings",
-        "renv.lock · 19 tests / 38 expectations",
+        "R pipeline from raw files to dashboard",
+        "renv.lock · R, Node and browser tests",
         "associations, never causal claims",
       ],
     },
@@ -1392,23 +1400,27 @@ export const projects: Project[] = [
       {
         heading: "The value",
         body: [
-          "A result you can lean on. GDP per capita stays positively associated with life satisfaction after five controls (coefficient 0.462, 95% CI 0.21 to 0.71, 144 countries), holds across five sensitivity checks and a pooled panel, and shows no diminishing-returns curve. Everything reruns from one entry point, so a skeptic can check it.",
+          "Countries with twice the GDP per person report a Life Ladder about 0.53 points higher, on a scale from 0 to 10. Hold five other measures fixed and the gap shrinks to 0.32. The coefficient behind it (0.462 on log GDP) stays between 0.409 and 0.497 across the robustness checks.",
+          "The dashboard lets anyone explore that by year, region and country. Finland and Costa Rica sit well above what the model expects; Hong Kong, Botswana, Afghanistan and India sit well below.",
         ],
       },
       {
         heading: "Worth knowing",
         body: [
-          "The data are observational, cross-sectional and country-level, so every coefficient is an association and never a causal claim. Thirteen limitations are documented and none are softened.",
+          "These are associations between countries. They don't show that money causes happiness, and they say nothing about individuals.",
+          "One result did not hold up. Inflation looks significant in 2019 (p = 0.02), but that depends on Zimbabwe alone; without it, p is 0.13. The page says so instead of reporting the finding.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/beyond-gdp-coefficient.png",
-        alt: "Plot showing the GDP coefficient and confidence interval across model specifications and robustness checks",
-        caption: "GDP coefficient stability across the progressive models and sensitivity checks",
-        width: 1800,
-        height: 1350,
+        src: "/projects/dash-beyond-gdp.png",
+        alt:
+          "Beyond GDP dashboard plotting GDP per person against Life Ladder for 144 countries, with Costa Rica and Hong Kong pinned",
+        caption: "Live dashboard: GDP per person and Life Ladder, 2019",
+        width: 1440,
+        height: 900,
+        wide: true,
       },
       {
         src: "/projects/beyond-gdp-gap.png",
@@ -1416,6 +1428,7 @@ export const projects: Project[] = [
         caption: "Happiness gap — observed minus predicted Life Ladder, reported as residuals only",
         width: 2250,
         height: 1950,
+        wide: true,
       },
     ],
   },
