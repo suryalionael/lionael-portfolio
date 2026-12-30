@@ -1650,17 +1650,18 @@ export const projects: Project[] = [
     group: "Data Engineering",
     discipline: "Data Engineering",
     year: "2026",
-    live: false,
+    live: true,
     summary:
-      "Raw retail exports can't be reported on safely. This pipeline turns them into a warehouse dashboards can trust, and can be re-run after any failure without double counting.",
-    tags: ["Python", "Airflow", "PostgreSQL", "Docker", "pytest"],
+      "Raw retail exports can't be reported on safely. This pipeline puts every row in a warehouse or a reject table with a reason, then shows the result in a public dashboard.",
+    tags: ["Python", "PostgreSQL", "Airflow", "React", "pytest"],
     links: {
       github: "https://github.com/suryalionael/retail-sales-etl-pipeline",
+      dashboard: "https://retail-etl-lionael.vercel.app",
     },
     metrics: [
-      { value: "idempotent", label: "incremental re-runs by design" },
-      { value: "star", label: "schema warehouse model" },
-      { value: "CI", label: "lint + tests on every push" },
+      { value: "541,909", label: "source rows, every one accounted for" },
+      { value: "7,781", label: "rows rejected, each with a reason" },
+      { value: "£9.77m", label: "net product sales in the dashboard" },
     ],
     architecture: {
       nodes: [
@@ -1669,41 +1670,41 @@ export const projects: Project[] = [
           label: "Extract",
           tech: "UCI Online Retail",
           detail:
-            "Ingests a real public retail transaction dataset — raw exports with the mess left in: cancelled orders, missing customers, inconsistent codes.",
+            "A year of real transactions from a UK online giftware shop, with the mess left in: cancelled orders, missing customers, write-offs and duplicate lines.",
         },
         {
           id: "validate",
           label: "Data quality",
-          tech: "validation rules",
+          tech: "reject with a reason",
           detail:
-            "Explicit validation before anything loads: schema checks and quality rules so bad records are caught at the boundary instead of discovered in a dashboard.",
+            "Rows that aren't sales, such as stock write-offs, zero prices and exact duplicates, go to their own table with the reason beside them. The run fails if more than 3% of rows are rejected.",
         },
         {
           id: "transform",
           label: "Transform",
           tech: "star schema",
           detail:
-            "Shapes transactions into a dimensional model — facts and dimensions for time, product category, and market — so BI questions about revenue and merchandising have one consistent answer.",
+            "One sales fact table with date, market and product dimensions, so questions about revenue have one consistent answer.",
         },
         {
           id: "load",
           label: "Warehouse",
           tech: "PostgreSQL",
           detail:
-            "Loads PostgreSQL incrementally and idempotently: the same run executed twice produces the same warehouse, which is what makes retries and backfills safe.",
+            "The load is one transaction. Row counts and pounds must match before it commits, or nothing is saved. Each line has a key made from its content, so loading it twice adds nothing.",
         },
         {
           id: "orchestrate",
-          label: "Orchestration",
-          tech: "Airflow · Docker Compose",
+          label: "Orchestration and dashboard",
+          tech: "Airflow · React · Vercel",
           detail:
-            "An Airflow DAG coordinates the pipeline inside a Docker Compose stack; a fresh clone can install, test, start the stack, and trigger the DAG end to end.",
+            "An optional Airflow DAG runs the same commands as the command line. An export step then writes the small files behind the public dashboard.",
         },
       ],
       foundation: [
-        "pytest + GitHub Actions CI",
-        "Docker Compose stack",
-        "Power BI connection guide",
+        "57 tests · GitHub Actions CI",
+        "16 checks recorded on every run",
+        "one transaction per load",
       ],
     },
     sections: [
@@ -1716,23 +1717,33 @@ export const projects: Project[] = [
       {
         heading: "Why I built it",
         body: [
-          "Safe reruns were the requirement I cared about most. Pipelines fail, and a pipeline you can't safely re-run is one you can't operate. Quality checks sit at the boundary so bad records are caught before load instead of discovered in a dashboard.",
+          "Safe reruns were the requirement I cared about most. Pipelines fail, and a pipeline you can't safely re-run is one you can't operate.",
+          "A normal run adds whatever the warehouse is missing, whatever its date, and never deletes. A full reload also removes rows the source has dropped, but stops if that is more than 1% of them, because the file may be cut off.",
         ],
       },
       {
         heading: "The value",
         body: [
-          "A warehouse that gives revenue and merchandising questions one consistent answer, with reruns and backfills that are safe by design. A fresh clone can install, pass tests, start the stack and load the warehouse end to end. The same habits, validation gates and safe retries, carried into the streaming pipeline later.",
+          "The dashboard filters a year of sales by market, category and month, and shows the pipeline's own checks beside the numbers. November 2011 was the best month at £1.43m net, three times April.",
+          "Keeping the details also changes the story. Two cancelled orders make up 52% of everything returned. Without them the return rate falls from 4.6% to 2.3%.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "Product categories are guessed from product names, because the source has none. A quarter of loaded rows have no customer ID, and there are no costs, so nothing here is about profit. The data covers December 2010 to 9 December 2011.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/retail-sales-etl.png",
-        alt: "Retail Sales ETL Pipeline GitHub repository with pipeline architecture",
-        caption: "GitHub repository — Airflow-orchestrated batch ETL with star-schema warehouse",
+        src: "/projects/dash-retail-etl.png",
+        alt:
+          "Retail sales dashboard with net sales of £9.77m, sales by month, and filters for market, category and month",
+        caption: "Live dashboard: a year of sales and returns, built from the warehouse",
         width: 1440,
         height: 900,
+        wide: true,
       },
     ],
   },
