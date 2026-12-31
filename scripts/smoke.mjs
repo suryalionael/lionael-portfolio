@@ -36,6 +36,15 @@ const checks = [
       "article a[href='https://github.com/suryalionael/email-ab-test-case-study']",
     ],
   },
+  ...Object.entries({
+    "f1-race-replay": "https://f1-replay-lionael.vercel.app",
+    "retail-sales-etl-pipeline": "https://retail-etl-lionael.vercel.app",
+    "beyond-gdp": "https://beyond-gdp-lionael.vercel.app",
+    "churn-model-check": "https://churn-model-lionael.vercel.app",
+  }).map(([slug, url]) => ({
+    path: `/work/${slug}`,
+    selectors: ["h1", "article", "article img:visible", `article a[href='${url}']`],
+  })),
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
   { path: "/work/teamwell", selectors: ["h1", "article", "nav"] },
   { path: "/work/receipts", selectors: ["h1", "article", "article img[alt^='Receipts page']:visible", "article a[href='https://receipts-lionael.vercel.app']"] },

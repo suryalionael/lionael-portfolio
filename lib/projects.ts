@@ -798,6 +798,105 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "f1-race-replay",
+    title: "F1 Race Replay",
+    category: "Streaming and race analytics",
+    group: "Data Engineering",
+    discipline: "Data Engineering",
+    year: "2026",
+    live: true,
+    summary:
+      "A final result hides how the race was won. Replay eight 2026 Grands Prix lap by lap: who led when, why the order changed, and whose tyre strategy worked.",
+    tags: ["Kafka", "Spark", "Delta Lake", "DuckDB", "FastAPI", "React"],
+    links: {
+      dashboard: "https://f1-replay-lionael.vercel.app",
+    },
+    metrics: [
+      { value: "8", label: "2026 races to replay lap by lap" },
+      { value: "96–100%", label: "of car positions match a separate feed, by race" },
+      { value: "193", label: "automated tests" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "source",
+          label: "Race data",
+          tech: "OpenF1 API",
+          detail:
+            "Laps, pit stops, tyres, gaps and race control messages. The same source feeds both the streaming pipeline and the public replay.",
+        },
+        {
+          id: "stream",
+          label: "Streaming",
+          tech: "Kafka · Spark · Delta Lake",
+          detail:
+            "Events are delivered at least once, so repeats are expected. Each event's id is a hash of its content, and the silver layer keeps only the latest version of each record.",
+        },
+        {
+          id: "sql",
+          label: "One set of SQL",
+          tech: "Spark SQL · DuckDB",
+          detail:
+            "Spark runs the queries in the pipeline and DuckDB runs the same files to build the replay. A test checks that both engines produce the same tables.",
+        },
+        {
+          id: "checks",
+          label: "Race checks",
+          tech: "build stops on a mismatch",
+          detail:
+            "A race is not published if its final gaps disagree with the official result, if a lap doesn't start where the last one ended, or if a pit stop lands on the wrong lap.",
+        },
+        {
+          id: "replay",
+          label: "Public replay",
+          tech: "React · Vercel",
+          detail:
+            "One lap slider drives the running order, gaps, tyres and stops. Any two drivers can be compared, and every view has its own link. It reads static files, so there is no server to run.",
+        },
+      ],
+      foundation: ["pytest · Playwright", "GitHub Actions CI", "live mode through FastAPI"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A driver who climbs from 19th to first did not simply overtake 18 cars. Some places come from the start, some from pit stops, some from cars that stopped. Without separating them, strategy and pace look the same.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I wanted a streaming project whose output anyone can open and question. Running the whole stack for visitors would be fragile, so the pipeline's own SQL also builds small files for a public replay.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "Every place gained or lost has a cause, and for every finisher the causes add up exactly to the final result. At Monza, Kimi Antonelli won from 19th: 5 places on lap 1, 4 at a restart, 12 on track and 1 from a car stopping, less 4 through pit stops.",
+          "Checking against the source also caught a real error. Corrupt lap times had blamed one driver's drop at Zandvoort on a red flag when it was a drive-through penalty. The build now rejects that kind of mistake.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "The public site replays finished races. It is not live. The pipeline's parts are tested separately, but the full Docker stack has not been run end to end since its last rewrite, and I make no latency claim.",
+          "Race data is from OpenF1 under CC BY-NC-SA 4.0. This is an unofficial project, not associated with Formula 1.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-f1.png",
+        alt:
+          "F1 race replay at lap 50 of the 2026 Italian Grand Prix, with a position chart and the running order",
+        caption: "Live replay: lap 50 at Monza, where Antonelli takes the lead. Data: OpenF1, CC BY-NC-SA 4.0",
+        width: 1440,
+        height: 900,
+        wide: true,
+      },
+    ],
+  },
+  {
     slug: "student-cost-map-canada",
     title: "Student Cost Map Canada",
     category: "Cost calculator",
@@ -1220,18 +1319,19 @@ export const projects: Project[] = [
     group: "Research & Simulation",
     discipline: "Research & Simulation",
     year: "2026",
-    live: false,
+    live: true,
     summary:
       "Does money still buy happiness once health, jobs and connectivity are controlled for? An independent answer with every limit stated, after finding that the usual data makes the question circular.",
-    tags: ["R", "tidyverse", "regression", "ggplot2", "testthat", "renv"],
+    tags: ["R", "tidyverse", "regression", "testthat", "renv", "JavaScript"],
     links: {
       github:
         "https://github.com/suryalionael/Lionael-Surya/tree/main/case-studies/beyond-gdp",
+      dashboard: "https://beyond-gdp-lionael.vercel.app",
     },
     metrics: [
-      { value: "0.462", label: "GDP coefficient (95% CI 0.21–0.71)" },
+      { value: "+0.32", label: "Life Ladder points per doubling of GDP (95% CI 0.15–0.49)" },
       { value: "144", label: "countries in the primary sample" },
-      { value: "0.409–0.497", label: "coefficient range across sensitivity checks" },
+      { value: "6", label: "countries outside the model's 95% range" },
     ],
     architecture: {
       nodes: [
@@ -1270,10 +1370,17 @@ export const projects: Project[] = [
           detail:
             "The GDP coefficient stayed in a 0.409–0.497 range across five pre-specified checks and an independent 2019–2024 pooled panel with country-clustered SEs (146 countries, 809 country-year observations). The panel is a robustness check, not causal panel evidence.",
         },
+        {
+          id: "dashboard",
+          label: "Public dashboard",
+          tech: "static page · Vercel",
+          detail:
+            "Filter by year and region, pin countries, and try your own inputs. Predictions are recomputed in the browser, and a test checks them against R for all 809 country-years.",
+        },
       ],
       foundation: [
-        "8-stage R pipeline, 01_ingestion → 08_findings",
-        "renv.lock · 19 tests / 38 expectations",
+        "R pipeline from raw files to dashboard",
+        "renv.lock · R, Node and browser tests",
         "associations, never causal claims",
       ],
     },
@@ -1293,30 +1400,35 @@ export const projects: Project[] = [
       {
         heading: "The value",
         body: [
-          "A result you can lean on. GDP per capita stays positively associated with life satisfaction after five controls (coefficient 0.462, 95% CI 0.21 to 0.71, 144 countries), holds across five sensitivity checks and a pooled panel, and shows no diminishing-returns curve. Everything reruns from one entry point, so a skeptic can check it.",
+          "Countries with twice the GDP per person report a Life Ladder about 0.53 points higher, on a scale from 0 to 10. Hold five other measures fixed and the gap shrinks to 0.32. The coefficient behind it (0.462 on log GDP) stays between 0.409 and 0.497 across the robustness checks.",
+          "The dashboard lets anyone explore that by year, region and country. Finland and Costa Rica sit well above what the model expects; Hong Kong, Botswana, Afghanistan and India sit well below.",
         ],
       },
       {
         heading: "Worth knowing",
         body: [
-          "The data are observational, cross-sectional and country-level, so every coefficient is an association and never a causal claim. Thirteen limitations are documented and none are softened.",
+          "These are associations between countries. They don't show that money causes happiness, and they say nothing about individuals.",
+          "One result did not hold up. Inflation looks significant in 2019 (p = 0.02), but that depends on Zimbabwe alone; without it, p is 0.13. The page says so instead of reporting the finding.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/beyond-gdp-coefficient.png",
-        alt: "Plot showing the GDP coefficient and confidence interval across model specifications and robustness checks",
-        caption: "GDP coefficient stability across the progressive models and sensitivity checks",
-        width: 1800,
-        height: 1350,
+        src: "/projects/dash-beyond-gdp.png",
+        alt:
+          "Beyond GDP dashboard plotting GDP per person against Life Ladder for 144 countries, with Costa Rica and Hong Kong pinned",
+        caption: "Live dashboard: GDP per person and Life Ladder, 2019",
+        width: 1440,
+        height: 900,
+        wide: true,
       },
       {
-        src: "/projects/beyond-gdp-gap.png",
-        alt: "Ranked bar chart of observed minus predicted Life Ladder scores by country",
-        caption: "Happiness gap — observed minus predicted Life Ladder, reported as residuals only",
-        width: 2250,
-        height: 1950,
+        src: "/projects/beyond-gdp-country-gaps.png",
+        alt: "Ranked bar chart of observed minus predicted Life Ladder scores for the 15 highest and 15 lowest countries",
+        caption: "The gap between reported and predicted Life Ladder, 2019",
+        width: 2700,
+        height: 2400,
+        wide: true,
       },
     ],
   },
@@ -1551,17 +1663,18 @@ export const projects: Project[] = [
     group: "Data Engineering",
     discipline: "Data Engineering",
     year: "2026",
-    live: false,
+    live: true,
     summary:
-      "Raw retail exports can't be reported on safely. This pipeline turns them into a warehouse dashboards can trust, and can be re-run after any failure without double counting.",
-    tags: ["Python", "Airflow", "PostgreSQL", "Docker", "pytest"],
+      "Raw retail exports can't be reported on safely. This pipeline puts every row in a warehouse or a reject table with a reason, then shows the result in a public dashboard.",
+    tags: ["Python", "PostgreSQL", "Airflow", "React", "pytest"],
     links: {
       github: "https://github.com/suryalionael/retail-sales-etl-pipeline",
+      dashboard: "https://retail-etl-lionael.vercel.app",
     },
     metrics: [
-      { value: "idempotent", label: "incremental re-runs by design" },
-      { value: "star", label: "schema warehouse model" },
-      { value: "CI", label: "lint + tests on every push" },
+      { value: "541,909", label: "source rows, every one accounted for" },
+      { value: "7,781", label: "rows rejected, each with a reason" },
+      { value: "£9.77m", label: "net product sales in the dashboard" },
     ],
     architecture: {
       nodes: [
@@ -1570,41 +1683,41 @@ export const projects: Project[] = [
           label: "Extract",
           tech: "UCI Online Retail",
           detail:
-            "Ingests a real public retail transaction dataset — raw exports with the mess left in: cancelled orders, missing customers, inconsistent codes.",
+            "A year of real transactions from a UK online giftware shop, with the mess left in: cancelled orders, missing customers, write-offs and duplicate lines.",
         },
         {
           id: "validate",
           label: "Data quality",
-          tech: "validation rules",
+          tech: "reject with a reason",
           detail:
-            "Explicit validation before anything loads: schema checks and quality rules so bad records are caught at the boundary instead of discovered in a dashboard.",
+            "Rows that aren't sales, such as stock write-offs, zero prices and exact duplicates, go to their own table with the reason beside them. The run fails if more than 3% of rows are rejected.",
         },
         {
           id: "transform",
           label: "Transform",
           tech: "star schema",
           detail:
-            "Shapes transactions into a dimensional model — facts and dimensions for time, product category, and market — so BI questions about revenue and merchandising have one consistent answer.",
+            "One sales fact table with date, market and product dimensions, so questions about revenue have one consistent answer.",
         },
         {
           id: "load",
           label: "Warehouse",
           tech: "PostgreSQL",
           detail:
-            "Loads PostgreSQL incrementally and idempotently: the same run executed twice produces the same warehouse, which is what makes retries and backfills safe.",
+            "The load is one transaction. Row counts and pounds must match before it commits, or nothing is saved. Each line has a key made from its content, so loading it twice adds nothing.",
         },
         {
           id: "orchestrate",
-          label: "Orchestration",
-          tech: "Airflow · Docker Compose",
+          label: "Orchestration and dashboard",
+          tech: "Airflow · React · Vercel",
           detail:
-            "An Airflow DAG coordinates the pipeline inside a Docker Compose stack; a fresh clone can install, test, start the stack, and trigger the DAG end to end.",
+            "An optional Airflow DAG runs the same commands as the command line. An export step then writes the small files behind the public dashboard.",
         },
       ],
       foundation: [
-        "pytest + GitHub Actions CI",
-        "Docker Compose stack",
-        "Power BI connection guide",
+        "57 tests · GitHub Actions CI",
+        "16 checks recorded on every run",
+        "one transaction per load",
       ],
     },
     sections: [
@@ -1617,23 +1730,33 @@ export const projects: Project[] = [
       {
         heading: "Why I built it",
         body: [
-          "Safe reruns were the requirement I cared about most. Pipelines fail, and a pipeline you can't safely re-run is one you can't operate. Quality checks sit at the boundary so bad records are caught before load instead of discovered in a dashboard.",
+          "Safe reruns were the requirement I cared about most. Pipelines fail, and a pipeline you can't safely re-run is one you can't operate.",
+          "A normal run adds whatever the warehouse is missing, whatever its date, and never deletes. A full reload also removes rows the source has dropped, but stops if that is more than 1% of them, because the file may be cut off.",
         ],
       },
       {
         heading: "The value",
         body: [
-          "A warehouse that gives revenue and merchandising questions one consistent answer, with reruns and backfills that are safe by design. A fresh clone can install, pass tests, start the stack and load the warehouse end to end. The same habits, validation gates and safe retries, carried into the streaming pipeline later.",
+          "The dashboard filters a year of sales by market, category and month, and shows the pipeline's own checks beside the numbers. November 2011 was the best month at £1.43m net, three times April.",
+          "Keeping the details also changes the story. Two cancelled orders make up 52% of everything returned. Without them the return rate falls from 4.6% to 2.3%.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "Product categories are guessed from product names, because the source has none. A quarter of loaded rows have no customer ID, and there are no costs, so nothing here is about profit. The data covers December 2010 to 9 December 2011.",
         ],
       },
     ],
     images: [
       {
-        src: "/projects/retail-sales-etl.png",
-        alt: "Retail Sales ETL Pipeline GitHub repository with pipeline architecture",
-        caption: "GitHub repository — Airflow-orchestrated batch ETL with star-schema warehouse",
+        src: "/projects/dash-retail-etl.png",
+        alt:
+          "Retail sales dashboard with net sales of £9.77m, sales by month, and filters for market, category and month",
+        caption: "Live dashboard: a year of sales and returns, built from the warehouse",
         width: 1440,
         height: 900,
+        wide: true,
       },
     ],
   },
@@ -1942,7 +2065,7 @@ export const projects: Project[] = [
       {
         heading: "Worth knowing",
         body: [
-          "The savings and ROI are simulated. The standalone source repository is private; the full write-up is documented in the portfolio monorepo.",
+          "The savings and ROI are simulated. I later rebuilt the model with a stricter evaluation as Churn Model Check, so its figures differ from the ones here.",
         ],
       },
     ],
@@ -1960,6 +2083,104 @@ export const projects: Project[] = [
         caption: "GitHub repository — end-to-end churn prediction system with XGBoost and SHAP",
         width: 1440,
         height: 900,
+      },
+    ],
+  },
+  {
+    slug: "churn-model-check",
+    title: "Churn Model Check",
+    category: "Model evaluation",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: true,
+    summary:
+      "A good score doesn't tell you when a model is wrong. I rebuilt my churn model around one question, can you trust it, and published where the answer is no.",
+    tags: ["scikit-learn", "calibration", "nested CV", "FastAPI", "JavaScript"],
+    links: {
+      dashboard: "https://churn-model-lionael.vercel.app",
+    },
+    metrics: [
+      { value: "26.7%", label: "predicted to leave; 26.5% did" },
+      { value: "0.842", label: "ROC-AUC on 1,409 test customers" },
+      { value: "42 of 45", label: "contract leavers missed, its main weakness" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "data",
+          label: "Data",
+          tech: "IBM Telco sample",
+          detail:
+            "7,043 customers of a fictional telecom company. A script downloads the file, verifies its checksum and rejects impossible values. 1,409 customers are held out for testing.",
+        },
+        {
+          id: "compare",
+          label: "Model comparison",
+          tech: "4 models · nested CV",
+          detail:
+            "Logistic regression, random forest, LightGBM and XGBoost go through the same nested cross-validation, with tuning kept inside each fold. The gaps between them are small.",
+        },
+        {
+          id: "calibrate",
+          label: "Calibration",
+          tech: "no class weights",
+          detail:
+            "Weighting leavers more heavily pushed the average prediction to 41.6% when 26.5% left. Dropping the weights fixed it, with no correction step needed.",
+        },
+        {
+          id: "explain",
+          label: "Reasons",
+          tech: "exact contributions",
+          detail:
+            "Each score splits exactly into what every answer added. The monthly bill is left out: the services a customer has explain 99.9% of it, so the data can't show a price effect.",
+        },
+        {
+          id: "dashboard",
+          label: "Public dashboard",
+          tech: "static page · Vercel",
+          detail:
+            "Move the cut-off to see who is found, missed or wrongly flagged. Open a customer and change their answers. The model runs in the browser, and tests check its scores match Python's.",
+        },
+      ],
+      foundation: ["pytest · Node tests", "GitHub Actions CI", "FastAPI service"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A retention team acts on probabilities. If a model says 40% and the truth is 20%, the budget goes to the wrong people, and a ranking score like ROC-AUC won't reveal it.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "My earlier Customer Churn Prediction project went from a model to a campaign decision. This one goes back and checks the model itself: whether its probabilities come true, who it fails, and what it can't answer.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "Its probabilities hold up. At the default 40% cut-off it finds 246 of 374 leavers and raises 175 false alarms. It also shows a clear blind spot: of 45 customers who left a one- or two-year contract, it missed 42.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "I chose logistic regression over the model my own selection rule picked, a random forest, after seeing the scores. Tuned XGBoost was slightly more accurate still. I gave that up for scores that split exactly into reasons.",
+          "The test set isn't fresh: it includes customers used to test the earlier version, and it was scored more than once. The default cut-off rests on assumed campaign costs.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-churn-check.png",
+        alt:
+          "Churn model check dashboard, with predicted churn plotted against actual churn close to the diagonal",
+        caption: "Live dashboard: predicted against actual churn on 1,409 test customers",
+        width: 1440,
+        height: 900,
+        wide: true,
       },
     ],
   },
