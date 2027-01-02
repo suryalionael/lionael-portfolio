@@ -816,7 +816,7 @@ export const projects: Project[] = [
     tags: ["Python", "DuckDB", "GitHub Actions", "Next.js", "Azure SQL", "pytest"],
     links: {
       github: "https://github.com/suryalionael/co-op-radar-canada",
-      dashboard: "https://co-op-radar-canada.vercel.app",
+      demo: "https://co-op-radar-canada.vercel.app",
     },
     metrics: [
       { value: "151", label: "open student roles on January 1, 2027" },
@@ -897,6 +897,7 @@ export const projects: Project[] = [
         caption: "Open roles with the term, length and province of each",
         width: 1440,
         height: 900,
+        wide: true,
       },
     ],
   },
