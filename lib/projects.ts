@@ -54,10 +54,11 @@ export const projects: Project[] = [
     slug: "kawan",
     title: "Kawan",
     category: "Personal AI assistant",
-    group: "Machine Learning & Data Science",
+    group: "Featured Systems",
     discipline: "Data Science & ML",
     year: "2026",
     live: true,
+    featured: true,
     summary:
       "Most assistants wait for you to ask. Kawan reads my calendar and email, messages my phone when something matters, and never adds an event or saves a draft until I tap Approve.",
     tags: ["Python", "Qwen3.5 fine-tuning", "FastAPI", "Azure", "Next.js", "MCP"],
@@ -157,11 +158,10 @@ export const projects: Project[] = [
     slug: "nutrition-priority-index",
     title: "Nutrition Priority Index",
     category: "Policy analytics",
-    group: "Featured Systems",
+    group: "Machine Learning & Data Science",
     discipline: "Data Science & ML",
     year: "2026",
     live: true,
-    featured: true,
     summary:
       "Indonesia has 38 provinces, one budget and a hard question: who goes first? A ranking policymakers can defend, because every number traces to a government source and was tested before it was published.",
     tags: ["Python", "GeoPandas", "PySAL", "Streamlit", "pytest"],
@@ -3095,10 +3095,10 @@ export const projects: Project[] = [
 // The four strongest systems lead the Work section; everything else
 // lives in the archive table.
 const FEATURED_ORDER = [
+  "kawan",
   "teamwell",
   "streaming-clickstream-pipeline",
   "fraudlens",
-  "nutrition-priority-index",
 ];
 
 export const featuredProjects = FEATURED_ORDER.map((slug) =>

@@ -46,7 +46,7 @@ export default function Home() {
           text="Systems I’ve built."
         />
             <p data-reveal className="mt-5 max-w-[36rem] text-lg leading-relaxed text-neutral-400">
-              Four featured systems, three tools you can try now, then the full
+              Four featured systems, four tools you can try now, then the full
               archive. Open any of them for the engineering decisions behind it — not just what was
               built, but why.
             </p>

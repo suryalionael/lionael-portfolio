@@ -117,7 +117,7 @@ function ProjectCard({
             alt=""
             width={image.width}
             height={image.height}
-            sizes={`(min-width: 768px) 50vw, 100vw`}
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
           />
         ) : (
