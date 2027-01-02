@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 const base = process.argv[2] ?? "http://localhost:3000";
 // Projects visitors can try, each with its live address.
 const tryIt = {
+  "co-op-radar-canada": "https://co-op-radar-canada.vercel.app",
   "ttc-delay-pulse": "https://ttc-delay-pulse.vercel.app",
   "student-cost-map-canada": "https://student-cost-map-canada.vercel.app",
   "scamcheck-canada": "https://scamcheck-canada.vercel.app",
@@ -46,6 +47,7 @@ const checks = [
     selectors: ["h1", "article", "article img:visible", `article a[href='${url}']`],
   })),
   { path: "/resume", selectors: ["h1", "a[href$='.pdf']"] },
+  { path: "/work/kawan", selectors: ["h1", "article", "article img[alt^='Three Kawan phone screens']:visible"] },
   { path: "/work/teamwell", selectors: ["h1", "article", "nav"] },
   { path: "/work/receipts", selectors: ["h1", "article", "article img[alt^='Receipts page']:visible", "article a[href='https://receipts-lionael.vercel.app']"] },
 ];

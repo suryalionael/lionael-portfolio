@@ -51,14 +51,117 @@ export type Discipline = (typeof disciplines)[number];
 
 export const projects: Project[] = [
   {
-    slug: "nutrition-priority-index",
-    title: "Nutrition Priority Index",
-    category: "Policy analytics",
+    slug: "kawan",
+    title: "Kawan",
+    category: "Personal AI assistant",
     group: "Featured Systems",
     discipline: "Data Science & ML",
     year: "2026",
     live: true,
     featured: true,
+    summary:
+      "Most assistants wait for you to ask. Kawan reads my calendar and email, messages my phone when something matters, and never adds an event or saves a draft until I tap Approve.",
+    tags: ["Python", "Qwen3.5 fine-tuning", "FastAPI", "Azure", "Next.js", "MCP"],
+    // The code is private, and the app holds one person's calendar and email.
+    links: {},
+    metrics: [
+      { value: "15 of 17", label: "important test items caught after fine-tuning, up from 3" },
+      { value: "657", label: "of my own emails and events labelled by me" },
+      { value: "0 of 10", label: "made-up attacks fooled the sorting model" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "sources",
+          label: "Calendar and email",
+          tech: "Google Apps Script",
+          detail:
+            "Small scripts in my own Google account send new events and emails to the API. Emails are treated as data, never as instructions.",
+        },
+        {
+          id: "sort",
+          label: "Rules, then a small model",
+          tech: "Qwen3.5-4B · llama.cpp",
+          detail:
+            "Plain rules decide the clear cases. A 4-billion-parameter open model, fine-tuned on my own labels, sorts the rest into interrupt me, morning message or ignore. It runs on a processor inside the job, so no graphics card is needed.",
+        },
+        {
+          id: "checkin",
+          label: "Check-ins",
+          tech: "Azure Container Apps",
+          detail:
+            "A job runs three times a day, sends at most one message each time and then stops, so it costs nothing while idle. A second small job sends the reminders I asked for within about five minutes of their time.",
+        },
+        {
+          id: "chat",
+          label: "Chat and reminders",
+          tech: "GPT-4.1 mini · Azure",
+          detail:
+            "A larger model answers questions about my week. Code checks what it asks for, sets the reminders and writes the confirmation, so the model can't claim to have done something it didn't.",
+        },
+        {
+          id: "app",
+          label: "Phone app",
+          tech: "Next.js · Web Push",
+          detail:
+            "An installable app with Today, Chat and Approvals. Adding an event or saving an email draft waits for my tap, works once and expires after 24 hours.",
+        },
+      ],
+      foundation: [
+        "560 passing Python tests",
+        "locked test set",
+        "no passwords for storage",
+        "every design decision written down",
+      ],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "An interview invitation and a newsletter arrive looking much the same. Checking everything takes time, and an assistant that interrupts for everything is no better than the inbox.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I wanted an assistant that messages me first but asks before it acts. Kawan means friend in Indonesian. I also wanted to find out whether a small model, trained on one person's choices, could decide what is worth an interruption.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "I labelled 657 of my own emails and events and locked 139 of them away as a test. Before fine-tuning, the model caught 3 of the 17 important ones. Afterwards it caught 15, and false alarms fell from 17 to 6 of 122.",
+          "It has been online since December 26, 2026. Each morning it sends one message with the day's plans, overlaps and coming deadlines. If I ask for a reminder in chat, it arrives as a phone notification.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "A much simpler classifier caught 12 of the 17 with fewer false alarms, 1 instead of 6. With so few important items, that is too close to call. I kept the fine-tuned model because it hid 2 important items completely where the simple one hid 5.",
+          "Chat once promised me reminders that Kawan had no way to send. Now code does the work and writes the confirmation. Testing that fix showed a fake scam email could still talk the model into setting a reminder, so code blocks that too.",
+          "It is built for one person, so there is no public version to try. The screenshots use made-up data, and neither my labels nor the trained model are shared.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/kawan.png",
+        alt: "Three Kawan phone screens: the day's plans as a batik pattern, a chat that sets two reminders, and an email draft waiting for approval",
+        caption: "Today, Chat and Approvals, shown with made-up data",
+        width: 1440,
+        height: 900,
+        wide: true,
+      },
+    ],
+  },
+  {
+    slug: "nutrition-priority-index",
+    title: "Nutrition Priority Index",
+    category: "Policy analytics",
+    group: "Machine Learning & Data Science",
+    discipline: "Data Science & ML",
+    year: "2026",
+    live: true,
     summary:
       "Indonesia has 38 provinces, one budget and a hard question: who goes first? A ranking policymakers can defend, because every number traces to a government source and was tested before it was published.",
     tags: ["Python", "GeoPandas", "PySAL", "Streamlit", "pytest"],
@@ -696,6 +799,105 @@ export const projects: Project[] = [
         caption: "Live dashboard — fraud by dimension, models against a one-line rule, and an in-browser scorer",
         width: 1440,
         height: 900,
+      },
+    ],
+  },
+  {
+    slug: "co-op-radar-canada",
+    title: "Co-op Radar Canada",
+    category: "Job tracker",
+    group: "Data Engineering",
+    discipline: "Data Engineering",
+    year: "2026",
+    live: true,
+    tryIt: true,
+    summary:
+      "Co-op students need to know which term a job is for and how long it lasts, and most postings bury both. Co-op Radar checks 172 Canadian employers every day and puts the term, length and province up front.",
+    tags: ["Python", "DuckDB", "GitHub Actions", "Next.js", "Azure SQL", "pytest"],
+    links: {
+      github: "https://github.com/suryalionael/co-op-radar-canada",
+      demo: "https://co-op-radar-canada.vercel.app",
+    },
+    metrics: [
+      { value: "151", label: "open student roles on January 1, 2027" },
+      { value: "172", label: "employers checked daily" },
+      { value: "49", label: "student program pages watched" },
+    ],
+    architecture: {
+      nodes: [
+        {
+          id: "boards",
+          label: "Employer job boards",
+          tech: "Greenhouse · Lever · Ashby",
+          detail:
+            "Open jobs come from employers' public feeds, and people can submit others, which are checked before they are added. Nothing is collected from LinkedIn, Indeed, Glassdoor or Reddit.",
+        },
+        {
+          id: "daily",
+          label: "Daily run",
+          tech: "GitHub Actions",
+          detail:
+            "A scheduled job fetches every board, keeps a dated copy and rebuilds the site. It also records when a student program page changes.",
+        },
+        {
+          id: "extract",
+          label: "Term, length, province",
+          tech: "Python rules",
+          detail:
+            "Rules pull each fact out of the posting and keep the exact words it came from. If a posting doesn't give its length, the site says so instead of guessing.",
+        },
+        {
+          id: "warehouse",
+          label: "Alerts and API",
+          tech: "Azure SQL · Functions",
+          detail:
+            "An optional layer loads every posting into a warehouse, serves a read-only API and sends email alerts. The site keeps working without it.",
+        },
+        {
+          id: "site",
+          label: "Public site",
+          tech: "Next.js · Vercel",
+          detail:
+            "Search by term, length and province, follow companies' hiring months and save jobs. Saved jobs stay in the visitor's own browser.",
+        },
+      ],
+      foundation: ["pytest", "GitHub Actions", "decisions recorded in the repo", "the site costs $0 to run"],
+    },
+    sections: [
+      {
+        heading: "Why it matters",
+        body: [
+          "A school approves a specific work term, so a great job in the wrong term is no use. Students end up opening posting after posting just to find out whether it is four months or eight.",
+        ],
+      },
+      {
+        heading: "Why I built it",
+        body: [
+          "I am looking for a co-op myself. Most internship trackers focus on the United States and leave out the term and length, so Ei Htoo and I built the one we needed.",
+        ],
+      },
+      {
+        heading: "The value",
+        body: [
+          "A search such as Summer 2027 in Ontario takes one step. On 200 labelled postings, every length the rules gave was right, 72 of 72, and they found 72 of the 79 that were stated.",
+        ],
+      },
+      {
+        heading: "Worth knowing",
+        body: [
+          "Claude, an AI, wrote both the labels and the rules, and the rules for length were improved using the same 200 postings. Those scores are probably too high until a person's labels confirm them. Job field is much weaker, at 142 of 200 right.",
+          "Many large employers use Workday, which has no public feed, so the list is not complete. In one comparison, the boards it reads held about a quarter of the open listings.",
+        ],
+      },
+    ],
+    images: [
+      {
+        src: "/projects/dash-co-op-radar.png",
+        alt: "Co-op Radar Canada job list with filters for term, province and length, next to a calendar of when companies hire",
+        caption: "Open roles with the term, length and province of each",
+        width: 1440,
+        height: 900,
+        wide: true,
       },
     ],
   },
@@ -2893,10 +3095,10 @@ export const projects: Project[] = [
 // The four strongest systems lead the Work section; everything else
 // lives in the archive table.
 const FEATURED_ORDER = [
+  "kawan",
   "teamwell",
   "streaming-clickstream-pipeline",
   "fraudlens",
-  "nutrition-priority-index",
 ];
 
 export const featuredProjects = FEATURED_ORDER.map((slug) =>

@@ -74,10 +74,10 @@ export function TryItGrid() {
         Try them yourself
       </h3>
       <p className="mt-3 max-w-[36rem] text-[15px] leading-relaxed text-neutral-400">
-        Three free public tools. They open in a new tab, and you don&apos;t need
+        Four free public tools. They open in a new tab, and you don&apos;t need
         an account.
       </p>
-      <div className="mt-8 grid gap-x-6 gap-y-14 md:grid-cols-3">
+      <div className="mt-8 grid gap-x-6 gap-y-14 md:grid-cols-2">
         {tryItProjects.map((project, i) => (
           <div
             key={project.slug}
@@ -117,7 +117,7 @@ function ProjectCard({
             alt=""
             width={image.width}
             height={image.height}
-            sizes={`(min-width: 768px) ${tryIt ? "33vw" : "50vw"}, 100vw`}
+            sizes="(min-width: 768px) 50vw, 100vw"
             className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
           />
         ) : (

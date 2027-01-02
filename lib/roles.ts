@@ -25,8 +25,8 @@ export const roles: Role[] = [
     projects: [
       "streaming-clickstream-pipeline",
       "fraudlens",
+      "kawan",
       "teamwell",
-      "nutrition-priority-index",
     ],
     skills: [
       "Python",
@@ -50,8 +50,8 @@ export const roles: Role[] = [
     label: "ML",
     pitch: "I build ML systems people can actually trust.",
     projects: [
+      "kawan",
       "fraudlens",
-      "nutrition-priority-index",
       "streaming-clickstream-pipeline",
       "teamwell",
     ],
@@ -75,9 +75,9 @@ export const roles: Role[] = [
     label: "Analytics",
     pitch: "I build analytics people can act on.",
     projects: [
-      "nutrition-priority-index",
       "fraudlens",
       "streaming-clickstream-pipeline",
+      "kawan",
       "teamwell",
     ],
     skills: [
@@ -99,10 +99,10 @@ export const roles: Role[] = [
     label: "Software",
     pitch: "I build software people can actually use.",
     projects: [
+      "kawan",
       "teamwell",
       "fraudlens",
       "streaming-clickstream-pipeline",
-      "nutrition-priority-index",
     ],
     skills: [
       "TypeScript",
